@@ -16,3 +16,5 @@ __pycache__/
 build-*-i386/
 build-*.asm-include/
 build-m3/
+build-ubsan-*/
+build-release-*/

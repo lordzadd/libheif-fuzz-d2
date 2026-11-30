@@ -1,0 +1,42 @@
+{
+  "run": "long4b",
+  "started_unix": 1796082019,
+  "requested_seconds": 3600,
+  "interrupted": true,
+  "wall_seconds": 93.5,
+  "workers": 2,
+  "worker_allocation": {
+    "file_fuzzer": 1,
+    "api_fuzzer": 1
+  },
+  "cpu_seconds": 117.5,
+  "cpu_hours": 0.033,
+  "wall_seconds_times_workers": 187.1,
+  "crashes": 6,
+  "build": "/home/user/libheif-fuzz-d2/build-ubsan-d3-final/fuzzing",
+  "asan_options": "detect_leaks=0:abort_on_error=0:symbolize=1",
+  "rss_limit_mb": 1500,
+  "unit_timeout_s": 30,
+  "max_len": 65536,
+  "extra_flags": "",
+  "chunk_seconds": 900,
+  "dict": "/home/user/libheif-fuzz-d2/libheif/fuzzing/data/dictionary.txt",
+  "fuzzers": {
+    "file_fuzzer": {
+      "workers": 1,
+      "chunks": 58,
+      "execs_from_logs": 0,
+      "final_corpus_units": 23369,
+      "final_corpus_bytes": 38394533,
+      "crashes": 6
+    },
+    "api_fuzzer": {
+      "workers": 1,
+      "chunks": 1,
+      "execs_from_logs": 200984,
+      "final_corpus_units": 4956,
+      "final_corpus_bytes": 12470384,
+      "crashes": 0
+    }
+  }
+}

@@ -1,0 +1,19 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3867252721
+INFO: Loaded 1 modules   (113363 inline 8-bit counters): 113363 [0x5633455be3c0, 0x5633455d9e93), 
+INFO: Loaded 1 PC tables (113363 PCs): 113363 [0x5633455d9e98,0x563345794bc8), 
+build-ubsan-d3-final/fuzzing/api_lists_fuzzer: Running 1 inputs 1 time(s) each.
+Running: corpora/seed/file_fuzzer/0078b10bd1f9f31fdcff7940e2059d798229553d
+/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/api/libheif/heif_regions.cc:48:20: runtime error: null pointer passed as argument 2, which is declared to never be null
+/usr/include/string.h:44:28: note: nonnull attribute specified here
+    #0 0x563344b7081f in heif_image_handle_get_list_of_region_item_ids /tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/api/libheif/heif_regions.cc:48:3
+    #1 0x563344b7009c in LLVMFuzzerTestOneInput /home/user/libheif-fuzz-d2/harness/d3/fuzzers/api_lists_fuzzer.cc:29:7
+    #2 0x563344a7b354 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) (/home/user/libheif-fuzz-d2/build-ubsan-d3-final/fuzzing/api_lists_fuzzer+0x5af354) (BuildId: 23fd07a8460f803e70fefe2f06b80f88d4144946)
+    #3 0x563344a64486 in fuzzer::RunOneTest(fuzzer::Fuzzer*, char const*, unsigned long) (/home/user/libheif-fuzz-d2/build-ubsan-d3-final/fuzzing/api_lists_fuzzer+0x598486) (BuildId: 23fd07a8460f803e70fefe2f06b80f88d4144946)
+    #4 0x563344a69f3a in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) (/home/user/libheif-fuzz-d2/build-ubsan-d3-final/fuzzing/api_lists_fuzzer+0x59df3a) (BuildId: 23fd07a8460f803e70fefe2f06b80f88d4144946)
+    #5 0x563344a946f6 in main (/home/user/libheif-fuzz-d2/build-ubsan-d3-final/fuzzing/api_lists_fuzzer+0x5c86f6) (BuildId: 23fd07a8460f803e70fefe2f06b80f88d4144946)
+    #6 0x7fdf6182a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x7fdf6182a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x563344a5f054 in _start (/home/user/libheif-fuzz-d2/build-ubsan-d3-final/fuzzing/api_lists_fuzzer+0x593054) (BuildId: 23fd07a8460f803e70fefe2f06b80f88d4144946)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/api/libheif/heif_regions.cc:48:20 
