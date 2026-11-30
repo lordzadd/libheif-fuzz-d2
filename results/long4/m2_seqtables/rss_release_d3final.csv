@@ -1,0 +1,16 @@
+case,run,target,input,exit,wall_s,peak_rss_mb
+stsc_fuzzer,1,box_fuzzer,stsc_min.bin,0,0.06,101.0
+stsc_fuzzer,2,box_fuzzer,stsc_min.bin,0,0.06,104.2
+stsc_fuzzer,3,box_fuzzer,stsc_min.bin,0,0.06,107.9
+stsc_limit,1,box_fuzzer,stsc_limit_handedited.bin,0,0.14,237.5
+stsc_limit,2,box_fuzzer,stsc_limit_handedited.bin,0,0.14,236.7
+stsc_limit,3,box_fuzzer,stsc_limit_handedited.bin,0,0.14,237.5
+stts_fuzzer,1,box_fuzzer,stts_min.bin,0,0.06,110.7
+stts_fuzzer,2,box_fuzzer,stts_min.bin,0,0.06,110.8
+stts_fuzzer,3,box_fuzzer,stts_min.bin,0,0.06,110.7
+R1_snuc_min,1,box_fuzzer,repro_snuc_oom_min.bin,0,0.02,22.6
+R1_snuc_min,2,box_fuzzer,repro_snuc_oom_min.bin,0,0.02,22.1
+R1_snuc_min,3,box_fuzzer,repro_snuc_oom_min.bin,0,0.02,22.5
+control_seed_box,1,box_fuzzer,54e36796333831f883eef5c6c9e9863d6066e91c,0,0.02,23.8
+control_seed_box,2,box_fuzzer,54e36796333831f883eef5c6c9e9863d6066e91c,0,0.02,21.1
+control_seed_box,3,box_fuzzer,54e36796333831f883eef5c6c9e9863d6066e91c,0,0.02,21.3
