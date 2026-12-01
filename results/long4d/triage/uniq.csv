@@ -1,0 +1,2 @@
+fuzzer,artifact,sha1,bytes,exit,kind,signature,minimized_bytes,minimize_stable,seconds,path
+file_fuzzer,crash-910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c,910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c,8970,1,ubsan,ubsan|/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/ima,,,0.12,/home/user/libheif-fuzz-d2/results/long4d/triage/file_fuzzer/910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c

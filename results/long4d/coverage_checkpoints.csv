@@ -1,0 +1,5 @@
+t_s,fuzzer,cov,ft,corpus_units,corpus_bytes,skipped
+247.91,api_fuzzer,18691,65191,29668,39768358,0
+1363.37,api_fuzzer,0,0,31604,43117879,1
+2365.35,api_fuzzer,0,0,33176,45294119,1
+3365.88,api_fuzzer,0,0,34516,47059909,1

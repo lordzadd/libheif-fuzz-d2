@@ -1,0 +1,7 @@
+build,run,target,input,exit,wall_s,peak_rss_mb
+pinned,1,box_fuzzer,repro_snuc_oom_min.bin,0,5.17,2034.4
+pinned,2,box_fuzzer,repro_snuc_oom_min.bin,0,4.87,2034.4
+pinned,3,box_fuzzer,repro_snuc_oom_min.bin,0,5.02,2034.4
+d3final,1,box_fuzzer,repro_snuc_oom_min.bin,0,0.03,26.4
+d3final,2,box_fuzzer,repro_snuc_oom_min.bin,0,0.02,28.2
+d3final,3,box_fuzzer,repro_snuc_oom_min.bin,0,0.02,25.4

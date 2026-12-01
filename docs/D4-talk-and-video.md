@@ -38,7 +38,7 @@ link in a private window.
 | time | screen | say |
 |---|---|---|
 | 0:00-0:15 | `git log --oneline -5`, `ls results/` | "This is our libheif fuzzing repo; every number comes from these raw results." |
-| 0:15-0:50 | `bash scripts/demo.sh` step 1 | "R1: a 45-byte file. Unpatched release build: 12 seconds and 2 GB. With our fix M2: 0.07 seconds." |
+| 0:15-0:50 | `bash scripts/demo.sh` step 1 | "R1: a 45-byte file. Unpatched release build: about 2 GB of memory and several seconds (5 s here, 11.9 s in D3's emulated setup). With our fix M2: 0.02 seconds." |
 | 0:50-1:25 | step 2 | "Attacking M2: a 35-byte 'stsc' box from our fuzzing still costs over 200 MB on the patched build, in a parser M2 never touched." |
 | 1:25-1:55 | step 3 | "C1 under UBSan: unpatched aborts, M1 clean." |
 | 1:55-2:25 | step 4 | "Attacking M1: an ordinary photo and a normal API call. M1 did not guard this copy; neither did upstream." |

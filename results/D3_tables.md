@@ -82,6 +82,8 @@ Campaign C: 3 phases, 13.841 CPU-hours, 115665718 executions, 0 artifacts. Campa
 | phase | build | workers | wall s | CPU-hours | executions | artifacts | interrupted |
 |---|---|---|---|---|---|---|---|
 | long4b | build-ubsan-d3-final | file=1, api=1 | 93.5 | 0.033 | 200984 | 6 | yes |
+| long4c | build | box=1, file=1 | 3603.6 | 1.699 | 35185479 | 703 | no |
+| long4d | build-ubsan-d3-final | file=1, api=1 | 3604.1 | 2.017 | 10771615 | 1 | no |
 
 ## Sweeps (sweep_run.py): inputs, inputs with a finding, distinct signatures
 
@@ -104,6 +106,13 @@ Campaign C: 3 phases, 13.841 CPU-hours, 115665718 executions, 0 artifacts. Campa
 | long3/sweep/master_wide.csv | 12800 | 0 | 0 |
 | long4/m1_api_lists/api_lists_d3-baseline.csv | 81 | 67 | 2 |
 | long4/m1_api_lists/api_lists_d3-final.csv | 81 | 67 | 1 |
+
+## R1 re-measured on the native runner: release builds, median of runs
+
+| build | input | runs | peak RSS MB | wall s |
+|---|---|---|---|---|
+| pinned | repro_snuc_oom_min.bin | 3 | 2034.4 | 5.02 |
+| d3final | repro_snuc_oom_min.bin | 3 | 26.4 | 0.02 |
 
 ## Attack on M2: release build of d3-final, median of runs (measure_rss.py)
 
@@ -132,6 +141,10 @@ Campaign C: 3 phases, 13.841 CPU-hours, 115665718 executions, 0 artifacts. Campa
 | long2-genseeds-m3 | 3 | 0 |
 | long2-m3 | 5 | 0 |
 | long2-patched | 5 | 0 |
+| m2b-regression-d3final-seqB | 1 | 0 |
+| m2b-regression-d3final-seqC | 1 | 0 |
+| m2b-regression-m2b-seqB | 1 | 0 |
+| m2b-regression-m2b-seqC | 1 | 0 |
 | patched | 13 | 0 |
 | seedcorpus | 6 | 0 |
 

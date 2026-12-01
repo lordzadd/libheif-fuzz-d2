@@ -1,0 +1,14 @@
+fuzzer,t_s,max_worker_cov,max_worker_ft
+api_fuzzer,0,18731,97276
+api_fuzzer,600,18808,98308
+api_fuzzer,1200,18836,98879
+api_fuzzer,1800,18836,98879
+api_fuzzer,2400,18847,99032
+api_fuzzer,3000,18813,99553
+api_fuzzer,3600,18813,99553
+file_fuzzer,0,16575,71234
+file_fuzzer,600,16567,71154
+file_fuzzer,1200,16553,71158
+file_fuzzer,1800,16570,71352
+file_fuzzer,2400,16504,71157
+file_fuzzer,3000,16622,71437

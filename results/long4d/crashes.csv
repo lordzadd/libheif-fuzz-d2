@@ -1,0 +1,2 @@
+fuzzer,worker,artifact,sha1,bytes,t_s,chunk_log
+file_fuzzer,0,crash-910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c,910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c,8970,130.07,crash_logs/file_fuzzer-crash-910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c.log

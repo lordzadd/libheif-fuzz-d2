@@ -1,0 +1,3 @@
+fuzzer,workers,max_worker_cov,max_worker_ft,execs,final_corpus_units,final_corpus_bytes,crashes,last_event_s
+api_fuzzer,1,18847,99553,10263711,34742,47368133,0,3600.65
+file_fuzzer,1,16622,71437,507904,23369,38394533,1,3505.23

@@ -1,0 +1,114 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4132889395
+INFO: Loaded 1 modules   (112971 inline 8-bit counters): 112971 [0x5647630e7d70, 0x5647631036bb), 
+INFO: Loaded 1 PC tables (112971 PCs): 112971 [0x5647631036c0,0x5647632bcb70), 
+CRASH_MIN: minimizing crash input: 'results/long4/k2/original.bin' (8970 bytes)
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/original.bin 2>&1
+CRASH_MIN: 'results/long4/k2/original.bin' (8970 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/original.bin -minimize_crash_internal_step=1 -exact_artifact_path=results/long4/k2/minimized.bin 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4182290933
+INFO: Loaded 1 modules   (112971 inline 8-bit counters): 112971 [0x556a464cad70, 0x556a464e66bb), 
+INFO: Loaded 1 PC tables (112971 PCs): 112971 [0x556a464e66c0,0x556a4669fb70), 
+INFO: Starting MinimizeCrashInputInternalStep: 8970
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 8970 bytes
+/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63 
+MS: 3 EraseBytes-EraseBytes-EraseBytes-; base unit: 0000000000000000000000000000000000000000
+artifact_prefix='./'; Test unit written to results/long4/k2/minimized.bin
+*********************************
+CRASH_MIN: minimizing crash input: 'results/long4/k2/minimized.bin' (8909 bytes)
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin 2>&1
+CRASH_MIN: 'results/long4/k2/minimized.bin' (8909 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=results/long4/k2/minimized.bin 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4287583137
+INFO: Loaded 1 modules   (112971 inline 8-bit counters): 112971 [0x5581baabdd70, 0x5581baad96bb), 
+INFO: Loaded 1 PC tables (112971 PCs): 112971 [0x5581baad96c0,0x5581bac92b70), 
+INFO: Starting MinimizeCrashInputInternalStep: 8909
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 8909 bytes
+/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63 
+MS: 2 EraseBytes-EraseBytes-; base unit: 0000000000000000000000000000000000000000
+artifact_prefix='./'; Test unit written to results/long4/k2/minimized.bin
+*********************************
+CRASH_MIN: minimizing crash input: 'results/long4/k2/minimized.bin' (8887 bytes)
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin 2>&1
+CRASH_MIN: 'results/long4/k2/minimized.bin' (8887 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=results/long4/k2/minimized.bin 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 999892648
+INFO: Loaded 1 modules   (112971 inline 8-bit counters): 112971 [0x5654f43c2d70, 0x5654f43de6bb), 
+INFO: Loaded 1 PC tables (112971 PCs): 112971 [0x5654f43de6c0,0x5654f4597b70), 
+INFO: Starting MinimizeCrashInputInternalStep: 8887
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 8887 bytes
+/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63 
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+artifact_prefix='./'; Test unit written to results/long4/k2/minimized.bin
+*********************************
+CRASH_MIN: minimizing crash input: 'results/long4/k2/minimized.bin' (8886 bytes)
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin 2>&1
+CRASH_MIN: 'results/long4/k2/minimized.bin' (8886 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=results/long4/k2/minimized.bin 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1162278184
+INFO: Loaded 1 modules   (112971 inline 8-bit counters): 112971 [0x56147c96cd70, 0x56147c9886bb), 
+INFO: Loaded 1 PC tables (112971 PCs): 112971 [0x56147c9886c0,0x56147cb41b70), 
+INFO: Starting MinimizeCrashInputInternalStep: 8886
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 8886 bytes
+/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63 
+MS: 3 EraseBytes-EraseBytes-EraseBytes-; base unit: 0000000000000000000000000000000000000000
+artifact_prefix='./'; Test unit written to results/long4/k2/minimized.bin
+*********************************
+CRASH_MIN: minimizing crash input: 'results/long4/k2/minimized.bin' (8877 bytes)
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin 2>&1
+CRASH_MIN: 'results/long4/k2/minimized.bin' (8877 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=results/long4/k2/minimized.bin 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1587158245
+INFO: Loaded 1 modules   (112971 inline 8-bit counters): 112971 [0x562d421d4d70, 0x562d421f06bb), 
+INFO: Loaded 1 PC tables (112971 PCs): 112971 [0x562d421f06c0,0x562d423a9b70), 
+INFO: Starting MinimizeCrashInputInternalStep: 8877
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 8877 bytes
+/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63 
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+artifact_prefix='./'; Test unit written to results/long4/k2/minimized.bin
+*********************************
+CRASH_MIN: minimizing crash input: 'results/long4/k2/minimized.bin' (8873 bytes)
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin 2>&1
+CRASH_MIN: 'results/long4/k2/minimized.bin' (8873 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=results/long4/k2/minimized.bin 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2855614679
+INFO: Loaded 1 modules   (112971 inline 8-bit counters): 112971 [0x563b23d37d70, 0x563b23d536bb), 
+INFO: Loaded 1 PC tables (112971 PCs): 112971 [0x563b23d536c0,0x563b23f0cb70), 
+INFO: Starting MinimizeCrashInputInternalStep: 8873
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 8873 bytes
+#1024	pulse  exec/s: 341 rss: 396Mb
+/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63 
+MS: 2 EraseBytes-EraseBytes- DE: "\007\000\000\000\001\000\000\000"-; base unit: 0000000000000000000000000000000000000000
+artifact_prefix='./'; Test unit written to results/long4/k2/minimized.bin
+*********************************
+CRASH_MIN: minimizing crash input: 'results/long4/k2/minimized.bin' (8871 bytes)
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin 2>&1
+CRASH_MIN: 'results/long4/k2/minimized.bin' (8871 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: build-ubsan-d3-final/fuzzing/file_fuzzer -max_total_time=240 results/long4/k2/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=results/long4/k2/minimized.bin 2>&1
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2630027557
+INFO: Loaded 1 modules   (112971 inline 8-bit counters): 112971 [0x563b51f15d70, 0x563b51f316bb), 
+INFO: Loaded 1 PC tables (112971 PCs): 112971 [0x563b51f316c0,0x563b520eab70), 
+INFO: Starting MinimizeCrashInputInternalStep: 8871
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 8871 bytes
+#1024	pulse  exec/s: 341 rss: 426Mb
+#2048	pulse  exec/s: 341 rss: 426Mb
+#4096	pulse  exec/s: 372 rss: 426Mb
+#8192	pulse  exec/s: 431 rss: 455Mb
+#16384	pulse  exec/s: 409 rss: 464Mb
+#32768	pulse  exec/s: 390 rss: 477Mb
+#65536	pulse  exec/s: 420 rss: 529Mb
+INFO: Done MinimizeCrashInputInternalStep, no crashes found
+CRASH_MIN: failed to minimize beyond results/long4/k2/minimized.bin (8871 bytes), exiting

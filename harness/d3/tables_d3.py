@@ -216,12 +216,13 @@ def sweeps():
     return rows
 
 
-def m2_rss():
-    """Median peak RSS / wall time per case, release build of d3-final."""
-    rs = read_csv(ROOT / "results" / "long4" / "m2_seqtables" / "rss_release_d3final.csv")
+def m2_rss(path=ROOT / "results" / "long4" / "m2_seqtables" / "rss_release_d3final.csv",
+           key="case"):
+    """Median peak RSS / wall time per case (or build), release builds (measure_rss.py)."""
+    rs = read_csv(path)
     by = {}
     for r in rs:
-        by.setdefault(r["case"], []).append(r)
+        by.setdefault(r[key], []).append(r)
     out = []
     for case, v in by.items():
         rss = sorted(float(x["peak_rss_mb"]) for x in v)
@@ -244,6 +245,10 @@ def d4():
     if sw:
         parts += ["## Sweeps (sweep_run.py): inputs, inputs with a finding, distinct signatures\n",
                   table(["csv", "inputs", "with finding", "signatures"], sw), ""]
+    r1 = m2_rss(ROOT / "results" / "long4" / "r1_remeasure" / "rss_release.csv", key="build")
+    if r1:
+        parts += ["## R1 re-measured on the native runner: release builds, median of runs\n",
+                  table(["build", "input", "runs", "peak RSS MB", "wall s"], r1), ""]
     m = m2_rss()
     if m:
         parts += ["## Attack on M2: release build of d3-final, median of runs (measure_rss.py)\n",

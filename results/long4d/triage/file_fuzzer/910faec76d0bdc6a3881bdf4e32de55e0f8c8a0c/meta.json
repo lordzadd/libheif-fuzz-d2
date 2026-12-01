@@ -1,0 +1,14 @@
+{
+  "fuzzer": "file_fuzzer",
+  "artifact": "crash-910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c",
+  "sha1": "910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c",
+  "bytes": 8970,
+  "exit": 1,
+  "signature": "ubsan|/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/ima",
+  "kind": "ubsan",
+  "frames": [
+    "/tmp/claude-0/-home-user-libheif-fuzz-d2/11501dcb-787b-53d5-9abe-5ede93f59c34/scratchpad/wt-d3-final/libheif/libheif/image-items/grid.cc:569:63: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'"
+  ],
+  "seconds": 0.12,
+  "path": "/home/user/libheif-fuzz-d2/results/long4d/triage/file_fuzzer/910faec76d0bdc6a3881bdf4e32de55e0f8c8a0c"
+}
