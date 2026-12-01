@@ -19,11 +19,31 @@
  */
 
 #include "sequences/seq_boxes.h"
+#include <sstream>
 #include <iomanip>
 #include <set>
 #include <limits>
 #include <utility>
 #include <algorithm>
+
+
+// D4 M2b: the class fix that M2 applied to three uncompressed-codec parsers,
+// generalised to every sequence table whose size comes from a header count.
+// A table of 'count' entries needs count * bytes_per_entry bytes of payload.
+// Refuse it before anything is allocated, so a box of a few bytes cannot make
+// the parser allocate (and zero) a table that the file does not contain
+// (35-byte 'stsc' -> 216 MB on d3-final, results/long4/m2_seqtables/).
+static Error check_table_in_payload(BitstreamRange& range, uint64_t count,
+                                    uint64_t bytes_per_entry, const char* table)
+{
+  if (bytes_per_entry != 0 && range.get_remaining_bytes() / bytes_per_entry < count) {
+    std::stringstream sstr;
+    sstr << "'" << table << "' declares " << count << " entries of " << bytes_per_entry
+         << " bytes, but the box holds only " << range.get_remaining_bytes() << " bytes";
+    return {heif_error_Invalid_input, heif_suberror_End_of_data, sstr.str()};
+  }
+  return Error::Ok;
+}
 
 
 Error Box_container::parse(BitstreamRange& range, const heif_security_limits* limits)
@@ -561,6 +581,10 @@ Error Box_stts::parse(BitstreamRange& range, const heif_security_limits* limits)
     };
   }
 
+  if (auto err = check_table_in_payload(range, entry_count, 8, "stts")) {
+    return err;
+  }
+
   if (auto err = m_memory_handle.alloc(entry_count, sizeof(TimeToSample),
                                        limits, "the 'stts' table")) {
     return err;
@@ -740,6 +764,10 @@ Error Box_ctts::parse(BitstreamRange& range, const heif_security_limits* limits)
       heif_suberror_Security_limit_exceeded,
       "Security limit for maximum number of sequence frames exceeded"
     };
+  }
+
+  if (auto err = check_table_in_payload(range, entry_count, 8, "ctts")) {
+    return err;
   }
 
   if (auto err = m_memory_handle.alloc(entry_count, sizeof(OffsetToSample),
@@ -948,6 +976,10 @@ Error Box_stsc::parse(BitstreamRange& range, const heif_security_limits* limits)
   }
 
 
+  if (auto err = check_table_in_payload(range, entry_count, 12, "stsc")) {
+    return err;
+  }
+
   if (auto err = m_memory_handle.alloc(entry_count, sizeof(SampleToChunk),
                                        limits, "the 'stsc' table")) {
     return err;
@@ -1073,6 +1105,10 @@ Error Box_stco::parse(BitstreamRange& range, const heif_security_limits* limits)
 
   // check required memory
 
+  if (auto err = check_table_in_payload(range, entry_count, 4, "stco")) {
+    return err;
+  }
+
   uint64_t mem_size = static_cast<uint64_t>(entry_count) * sizeof(uint32_t);
   if (auto err = m_memory_handle.alloc(mem_size,
                                        limits, "the 'stco' table")) {
@@ -1162,6 +1198,10 @@ Error Box_stsz::parse(BitstreamRange& range, const heif_security_limits* limits)
 
   if (m_fixed_sample_size == 0) {
     // check required memory
+
+    if (auto err = check_table_in_payload(range, m_sample_count, 4, "stsz")) {
+      return err;
+    }
 
     if (auto err = m_memory_handle.alloc(m_sample_count, sizeof(uint32_t),
                                          limits, "the 'stsz' table")) {
@@ -1270,6 +1310,10 @@ Error Box_stss::parse(BitstreamRange& range, const heif_security_limits* limits)
   uint32_t sample_count = range.read32();
 
   // check required memory
+
+  if (auto err = check_table_in_payload(range, sample_count, 4, "stss")) {
+    return err;
+  }
 
   if (auto err = m_memory_handle.alloc(sample_count, sizeof(uint32_t),
                                        limits, "the 'stss' table")) {
@@ -1688,6 +1732,10 @@ Error Box_sbgp::parse(BitstreamRange& range, const heif_security_limits* limits)
   }
 
   uint32_t count = range.read32();
+  if (auto err = check_table_in_payload(range, count, 8, "sbgp")) {
+    return err;
+  }
+
   if (auto err = m_memory_handle.alloc(count, sizeof(Entry),
                                        limits, "the 'sample to group' table")) {
     return err;
@@ -2058,6 +2106,10 @@ Error Box_saiz::parse(BitstreamRange& range, const heif_security_limits* limits)
   if (m_default_sample_info_size == 0) {
     // check required memory
 
+    if (auto err = check_table_in_payload(range, m_num_samples, 1, "saiz")) {
+      return err;
+    }
+
     uint64_t mem_size = m_num_samples;
     if (auto err = m_memory_handle.alloc(mem_size, limits, "the 'sample aux info sizes' (saiz) table")) {
       return err;
@@ -2206,6 +2258,10 @@ Error Box_saio::parse(BitstreamRange& range, const heif_security_limits* limits)
       heif_suberror_Security_limit_exceeded,
       "Number of 'saio' chunks exceeds the maximum number of sequence frames."
     };
+  }
+
+  if (auto err = check_table_in_payload(range, num_chunks, get_version() == 1 ? 8 : 4, "saio")) {
+    return err;
   }
 
   if (auto err = m_memory_handle.alloc(num_chunks, sizeof(uint64_t),
