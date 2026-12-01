@@ -70,6 +70,51 @@ Campaign C: 3 phases, 13.841 CPU-hours, 115665718 executions, 0 artifacts. Campa
 | long2b | file_fuzzer | 22174 | 9157 | 700 | 6684 | 10727 | +1570 (+17.1%) |
 | long2b | tile_fuzzer | 19662 | 9185 | 700 | 6492 | 10633 | +1448 (+15.8%) |
 
+## Campaign D (new harnesses: pinned and upstream master)
+
+| phase | build | workers | wall s | CPU-hours | executions | artifacts | interrupted |
+|---|---|---|---|---|---|---|---|
+| long3a | build-baseline | decode_matrix=2 | 3615.9 | 1.357 | 506562 | 0 | no |
+| long3b | build-master | decode_matrix=2 | 3602.5 | 1.534 | 345158 | 0 | no |
+
+## Campaign E (D4: attacking the D3 mitigation on d3-final)
+
+| phase | build | workers | wall s | CPU-hours | executions | artifacts | interrupted |
+|---|---|---|---|---|---|---|---|
+| long4b | build-ubsan-d3-final | file=1, api=1 | 93.5 | 0.033 | 200984 | 6 | yes |
+
+## Sweeps (sweep_run.py): inputs, inputs with a finding, distinct signatures
+
+| csv | inputs | with finding | signatures |
+|---|---|---|---|
+| long3/sweep/baseline.csv | 6384 | 252 | 2 |
+| long3/sweep/baseline_clap_contract.csv | 567 | 213 | 12 |
+| long3/sweep/baseline_clap_matrix.csv | 567 | 0 | 0 |
+| long3/sweep/baseline_codec.csv | 9720 | 0 | 0 |
+| long3/sweep/m3_clap_contract.csv | 567 | 0 | 0 |
+| long3/sweep/m3_depth.csv | 6384 | 0 | 0 |
+| long3/sweep/master.csv | 6384 | 0 | 0 |
+| long3/sweep/master_clap_contract.csv | 567 | 213 | 12 |
+| long3/sweep/master_clap_matrix.csv | 567 | 0 | 0 |
+| long3/sweep/master_clap_tile.csv | 567 | 0 | 0 |
+| long3/sweep/master_codec.csv | 9720 | 0 | 0 |
+| long3/sweep/master_contract.csv | 7324 | 236 | 19 |
+| long3/sweep/master_i386.csv | 6384 | 0 | 0 |
+| long3/sweep/master_i386_wide.csv | 12800 | 0 | 0 |
+| long3/sweep/master_wide.csv | 12800 | 0 | 0 |
+| long4/m1_api_lists/api_lists_d3-baseline.csv | 81 | 67 | 2 |
+| long4/m1_api_lists/api_lists_d3-final.csv | 81 | 67 | 1 |
+
+## Attack on M2: release build of d3-final, median of runs (measure_rss.py)
+
+| case | input | runs | peak RSS MB | wall s |
+|---|---|---|---|---|
+| stsc_fuzzer | stsc_min.bin | 3 | 104.2 | 0.06 |
+| stsc_limit | stsc_limit_handedited.bin | 3 | 237.5 | 0.14 |
+| stts_fuzzer | stts_min.bin | 3 | 110.7 | 0.06 |
+| R1_snuc_min | repro_snuc_oom_min.bin | 3 | 22.5 | 0.02 |
+| control_seed_box | 54e36796333831f883eef5c6c9e9863d6066e91c | 3 | 21.3 | 0.02 |
+
 ## Independent verification of campaign A findings
 
 | build | cases | non-zero exits |
@@ -84,6 +129,8 @@ Campaign C: 3 phases, 13.841 CPU-hours, 115665718 executions, 0 artifacts. Campa
 | baseline | 13 | 2 |
 | long2-baseline | 5 | 0 |
 | long2-genseeds-baseline | 3 | 0 |
+| long2-genseeds-m3 | 3 | 0 |
+| long2-m3 | 5 | 0 |
 | long2-patched | 5 | 0 |
 | patched | 13 | 0 |
 | seedcorpus | 6 | 0 |

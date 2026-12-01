@@ -13,6 +13,9 @@ Sources:
   results/long2*/campaign_summary.json          campaign C phases
   results/long2*/coverage_checkpoints.csv       campaign C coverage
   results/long2*/seed_gain.csv                  coverage added by generated seeds
+  results/long3[ab]/, results/long4[b-z]/       campaigns D and E (D4)
+  results/long*/**/*.csv (sweep_run.py format)  sweeps
+  results/long4/m2_seqtables/rss_release_d3final.csv  attack on M2
 """
 
 import csv
@@ -186,6 +189,68 @@ def campaign_c():
     return head, tab, cov, gain
 
 
+def phases(glob):
+    """One row per campaign phase matching results/<glob>/campaign_summary.json."""
+    rows = []
+    for d in sorted(p.parent for p in (ROOT / "results").glob(glob + "/campaign_summary.json")):
+        s = json.loads((d / "campaign_summary.json").read_text())
+        execs = sum(f["execs_from_logs"] for f in s["fuzzers"].values())
+        alloc = ", ".join("%s=%d" % (k.replace("_fuzzer", ""), v)
+                          for k, v in s["worker_allocation"].items())
+        build = Path(s["build"]).parent.name
+        rows.append([s["run"], build, alloc, s["wall_seconds"], s["cpu_hours"], execs,
+                     s["crashes"], "yes" if s.get("interrupted") else "no"])
+    return rows
+
+
+def sweeps():
+    """Summary of every sweep CSV written by harness/d3/sweep_run.py."""
+    rows = []
+    for p in sorted((ROOT / "results").glob("long*/**/*.csv")):
+        rs = read_csv(p)
+        if not rs or set(rs[0].keys()) != {"input", "exit", "kind", "frame", "seconds"}:
+            continue
+        hits = [r for r in rs if r["kind"]]
+        sig = {(r["kind"], r["frame"]) for r in hits}
+        rows.append([str(p.relative_to(ROOT / "results")), len(rs), len(hits), len(sig)])
+    return rows
+
+
+def m2_rss():
+    """Median peak RSS / wall time per case, release build of d3-final."""
+    rs = read_csv(ROOT / "results" / "long4" / "m2_seqtables" / "rss_release_d3final.csv")
+    by = {}
+    for r in rs:
+        by.setdefault(r["case"], []).append(r)
+    out = []
+    for case, v in by.items():
+        rss = sorted(float(x["peak_rss_mb"]) for x in v)
+        wall = sorted(float(x["wall_s"]) for x in v)
+        out.append([case, v[0]["input"], len(v), rss[len(rss) // 2], wall[len(wall) // 2]])
+    return out
+
+
+def d4():
+    parts = []
+    d = phases("long3[ab]")
+    head = ["phase", "build", "workers", "wall s", "CPU-hours", "executions", "artifacts",
+            "interrupted"]
+    if d:
+        parts += ["## Campaign D (new harnesses: pinned and upstream master)\n", table(head, d), ""]
+    e = phases("long4[b-z]")
+    if e:
+        parts += ["## Campaign E (D4: attacking the D3 mitigation on d3-final)\n", table(head, e), ""]
+    sw = sweeps()
+    if sw:
+        parts += ["## Sweeps (sweep_run.py): inputs, inputs with a finding, distinct signatures\n",
+                  table(["csv", "inputs", "with finding", "signatures"], sw), ""]
+    m = m2_rss()
+    if m:
+        parts += ["## Attack on M2: release build of d3-final, median of runs (measure_rss.py)\n",
+                  table(["case", "input", "runs", "peak RSS MB", "wall s"], m), ""]
+    return parts
+
+
 def main():
     a_head, a_tab = campaign_a()
     b_head, b_tab = campaign_b()
@@ -206,6 +271,7 @@ def main():
                       c_cov, ""]
         if c_gain:
             parts += ["## Coverage added by the generated seeds (seed_gain.py)\n", c_gain, ""]
+    parts += d4()
     v = verification()
     if v:
         parts += ["## Independent verification of campaign A findings\n", v, ""]
