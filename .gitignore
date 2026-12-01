@@ -19,3 +19,4 @@ build-m3/
 build-ubsan-*/
 build-release-*/
 .worktrees/
+build-*.log
