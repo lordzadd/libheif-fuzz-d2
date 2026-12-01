@@ -1,0 +1,2 @@
+label,kind,fuzzer,input,units,exit,cov,ft,signature,seconds,artifacts
+m2b-regression-m2b-seqB,corpus,sequence_fuzzer,sequence_fuzzer,35577,0,7769,19075,,6.5,

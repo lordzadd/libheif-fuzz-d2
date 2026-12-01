@@ -1,0 +1,35 @@
+file	before_read	before_tracks	before_frames	after_read	after_tracks	after_frames	reason_after
+0037bb1da46e58d6642037c2484e44bb22200037	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+04f6d30d710fe36019cb638b42edd2ecdc74bc9d	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+0a06e6609d3254928a504d36b3b603ff9ab42759	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+0a0d07d92eda686e0f1fff081aadb23ae2319216	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture cannot be applied to an image larger than 2^31 pixels in any direction
+151bbfd51436bb52433f83379a42f71f0f0ebbf1	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture cannot be applied to an image larger than 2^31 pixels in any direction
+192a7e274934eb03cb9e1096856b5a516bb2206e	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+1d58e8c1606216136cdbae01a64d9d957db944e9	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+28d902ab15c3e2e63f57eb89e0da62ea69bede1d	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+29dc899345de42b5baa046a6de7d5cc65b412593	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture cannot be applied to an image larger than 2^31 pixels in any direction
+49b8220c9bfa21922dad223322ed1e43bd019eb6	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+4a62cac62836430d0c6e0243c16a4b0a01a37574	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+4a62cac62836430d0c6e0243c16a4b0a01a37574	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+4a62cac62836430d0c6e0243c16a4b0a01a37574	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+4a62cac62836430d0c6e0243c16a4b0a01a37574	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+4c4d29a27eb3368bdc273b4755978b90e1bf2807	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+5eb04f8a807c3521a45997c84e75b9abdaa31bea	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+691eacf888163504d8385d2a2e640f1f81c5fb12	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture cannot be applied to an image larger than 2^31 pixels in any direction
+79f75a2ef0e73199116dcf0cc8971691566985b5	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+7ee2a9df484808bd68b26e3e7bf21f8b87ce5793	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+8026fd1342c152788d931b63a7ccb059be9955b0	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+936376a06ea5781309363a073e2d5b5a0789406c	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+9557d01c917733e748e232f283303fc413ff75da	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+9da6f4938059e24d20431cff13713603376d18a9	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+ae39298ff5e03133355474fba9db2b80e19447d1	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+b04cf4c29e0e8e4289740d77c3f6668b8a4f75fb	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture cannot be applied to an image larger than 2^31 pixels in any direction
+c38544756b2b03b7f019812419635addbb568da9	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture cannot be applied to an image larger than 2^31 pixels in any direction
+cf46b4d3187436c97020889bbece7e5225f69a44	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+d71c4b7e761ae6077657660a839d0d7f1a67d559	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+e0bf3bec73b5e3171be0ab677899faa43f202bbe	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+e42aad1fe8e48a9706e21be675d54c518768c80b	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+e48b4a608de959df27340e15bb717d82f5db6737	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture cannot be applied to an image larger than 2^31 pixels in any direction
+e94677c161d8b798b8b0d2446c4a209fdb8a501d	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
+fcdc4ddaddd8a84c7020c7852425becf6ef0c4ac	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture cannot be applied to an image larger than 2^31 pixels in any direction
+fdd0565be19e449de404b10c7f18881dc1e3a963	ok	0	0	err	0	0	read: Invalid input: Invalid clean-aperture specification: Clean aperture (clap) lies outside of the image
