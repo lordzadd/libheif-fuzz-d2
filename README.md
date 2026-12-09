@@ -127,4 +127,6 @@ docs/                    D2, D3 and D4 reports and the changelog
 
 One issue found here (C3, a size mismatch between the image handle and the
 decoded image after an off-centre `clap`) also affects current upstream
-libheif. Per our D1 plan it is to be reported privately to the maintainers.
+libheif. Our D1 plan was to report such issues privately; our instructor
+confirmed that no separate report was required because the maintainers are
+already aware of it.
