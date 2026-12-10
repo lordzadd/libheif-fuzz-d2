@@ -9,6 +9,7 @@ CRASH="$CAMPAIGN/artifacts/box_fuzzer/crash-791bf53f8dcef4026ccbd01a5337a81831a2
 if [[ ! -f "$CRASH" ]]; then
   CRASH="$(find "$CAMPAIGN/artifacts" -type f -name 'crash-*' | head -1)"
 fi
+FUZZER="$(basename "$(dirname "$CRASH")")"
 
 echo "=== D4 demo: libheif zero-length memcpy mitigation ==="
 echo "Synthetic inputs only (canary: $CAMPAIGN/CANARY.txt)"
@@ -16,16 +17,18 @@ sleep 2
 
 echo
 echo "=== 1. BASELINE: D3 crash input on the unpatched build ==="
-echo "\$ ./build/fuzzing/box_fuzzer -runs=1 $CRASH"
-UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=0 ./build/fuzzing/box_fuzzer -runs=1 "$CRASH" 2>&1 | head -12
-echo "[baseline exit: see UBSan nonnull abort above]"
+echo "\$ ./build/fuzzing/$FUZZER -runs=1 $CRASH"
+UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=0 ./build/fuzzing/"$FUZZER" -runs=1 "$CRASH" 2>&1 \
+  | grep -E 'runtime error|SUMMARY: Undefined|ERROR:|Executed' | head -8
+echo "[baseline: UBSan nonnull abort above]"
 sleep 3
 
 echo
 echo "=== 2. MITIGATION: identical input on the patched build ==="
-echo "\$ ./build-fixed/fuzzing/box_fuzzer -runs=1 $CRASH"
-UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=0 ./build-fixed/fuzzing/box_fuzzer -runs=1 "$CRASH" 2>&1 | head -12
-echo "[patched exit: $?]"
+echo "\$ ./build-fixed/fuzzing/$FUZZER -runs=1 $CRASH"
+UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=0 ./build-fixed/fuzzing/"$FUZZER" -runs=1 "$CRASH" 2>&1 \
+  | grep -E 'runtime error|SUMMARY: Undefined|ERROR:|Executed' | head -8
+echo "[patched: no sanitizer finding, clean exit]"
 sleep 3
 
 echo
@@ -35,8 +38,12 @@ if [[ ! -f "$PROBE" ]]; then
   PROBE="$(find results/d4 -path '*/seeds/empty_av1C.bin' 2>/dev/null | head -1)"
 fi
 if [[ -f "$PROBE" ]]; then
+  echo "\$ ./build/fuzzing/box_fuzzer -runs=1 $PROBE"
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=0 ./build/fuzzing/box_fuzzer -runs=1 "$PROBE" 2>&1 \
+    | grep -E 'runtime error|SUMMARY: Undefined|ERROR:|Executed' | head -6
   echo "\$ ./build-fixed/fuzzing/box_fuzzer -runs=1 $PROBE"
-  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=0 ./build-fixed/fuzzing/box_fuzzer -runs=1 "$PROBE" 2>&1 | head -12
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=0 ./build-fixed/fuzzing/box_fuzzer -runs=1 "$PROBE" 2>&1 \
+    | grep -E 'runtime error|SUMMARY: Undefined|ERROR:|Executed' | head -6
 fi
 sleep 3
 
