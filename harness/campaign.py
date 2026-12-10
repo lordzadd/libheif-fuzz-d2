@@ -34,7 +34,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FUZZ_DIR = ROOT / "build" / "fuzzing"
+BUILD_DIR = Path(os.environ.get("D3_BUILD_DIR", "build"))
+FUZZ_DIR = (ROOT / BUILD_DIR / "fuzzing").resolve() if not BUILD_DIR.is_absolute() else (BUILD_DIR / "fuzzing").resolve()
 SEED_SRC = ROOT / "libheif" / "fuzzing" / "data" / "corpus"
 FUZZERS = (
     "api_fuzzer", "box_fuzzer", "color_conversion_fuzzer", "encoder_fuzzer",
