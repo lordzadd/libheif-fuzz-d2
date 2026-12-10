@@ -1,0 +1,22 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2758813422
+INFO: Loaded 1 modules   (89670 inline 8-bit counters): 89670 [0x63efb6cc8d78, 0x63efb6cdebbe), 
+INFO: Loaded 1 PC tables (89670 PCs): 89670 [0x63efb6cdebc0,0x63efb6e3d020), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 606 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2716226.dir
+#2351: cov: 5221 ft: 12958 corp: 606 exec/s: 1175 oom/timeout/crash: 0/0/0 time: 11s job: 1 dft_time: 0
+#9934: cov: 5227 ft: 12972 corp: 609 exec/s: 2527 oom/timeout/crash: 0/0/0 time: 12s job: 2 dft_time: 0
+#21236: cov: 5234 ft: 12981 corp: 612 exec/s: 2825 oom/timeout/crash: 0/0/0 time: 15s job: 3 dft_time: 0
+#35414: cov: 5237 ft: 13000 corp: 621 exec/s: 2835 oom/timeout/crash: 0/0/0 time: 17s job: 4 dft_time: 0
+#50012: cov: 5238 ft: 13012 corp: 626 exec/s: 2433 oom/timeout/crash: 0/0/0 time: 22s job: 5 dft_time: 0
+  NEW_FUNC: 0x63efb65a8c08 in std::shared_ptr<Box_cmex> std::make_shared<Box_cmex>() crtstuff.c
+  NEW_FUNC: 0x63efb65a8f10 in std::__shared_ptr<Box_cmex, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x63efb6635bb0 in std::_Sp_counted_ptr_inplace<Box_cmex, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x63efb6635c20 in std::_Sp_counted_ptr_inplace<Box_cmex, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x63efb6635d90 in Box_cmex::Box_cmex() crtstuff.c
+  NEW_FUNC: 0x63efb66361c0 in std::enable_if<__sp_compatible_with<Box_cmex*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_cmex>(std::__shared_ptr<Box_cmex, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+#67946: cov: 5250 ft: 13030 corp: 630 exec/s: 2562 oom/timeout/crash: 0/0/0 time: 25s job: 6 dft_time: 0
+#88832: cov: 5253 ft: 13060 corp: 637 exec/s: 2610 oom/timeout/crash: 0/0/0 time: 32s job: 7 dft_time: 0
+INFO: fuzzed for 32 seconds, wrapping up soon
+INFO: exiting: 0 time: 32s

@@ -1,0 +1,22 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2632136483
+INFO: Loaded 1 modules   (89255 inline 8-bit counters): 89255 [0x5b5acdd201a8, 0x5b5acdd35e4f), 
+INFO: Loaded 1 PC tables (89255 PCs): 89255 [0x5b5acdd35e50,0x5b5acde928c0), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 471 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2680471.dir
+#5513: cov: 3479 ft: 8837 corp: 471 exec/s: 2756 oom/timeout/crash: 0/0/0 time: 3s job: 1 dft_time: 0
+#26361: cov: 3479 ft: 8837 corp: 471 exec/s: 6949 oom/timeout/crash: 0/0/0 time: 4s job: 2 dft_time: 0
+#37821: cov: 3488 ft: 8885 corp: 484 exec/s: 2865 oom/timeout/crash: 0/0/0 time: 7s job: 3 dft_time: 0
+#57718: cov: 3489 ft: 8889 corp: 487 exec/s: 3979 oom/timeout/crash: 0/0/0 time: 10s job: 4 dft_time: 0
+#85950: cov: 3490 ft: 8891 corp: 489 exec/s: 4705 oom/timeout/crash: 0/0/0 time: 14s job: 5 dft_time: 0
+#115379: cov: 3493 ft: 8930 corp: 505 exec/s: 4204 oom/timeout/crash: 0/0/0 time: 17s job: 6 dft_time: 0
+  NEW_FUNC: 0x5b5acd8b7060 in Box_URIMetaSampleEntry::dump[abi:cxx11](Indent&) const crtstuff.c
+  NEW_FUNC: 0x5b5acd8b7b80 in Box_uri::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x5b5acd8d00d0 in Box_URIMetaSampleEntry::debug_box_name() const crtstuff.c
+#146426: cov: 3511 ft: 8961 corp: 513 exec/s: 3880 oom/timeout/crash: 0/0/0 time: 22s job: 7 dft_time: 0
+#190896: cov: 3512 ft: 8993 corp: 519 exec/s: 4941 oom/timeout/crash: 0/0/0 time: 28s job: 8 dft_time: 0
+  NEW_FUNC: 0x5b5acd738a70 in Box_a1op::dump[abi:cxx11](Indent&) const crtstuff.c
+#229091: cov: 3519 ft: 9017 corp: 531 exec/s: 3819 oom/timeout/crash: 0/0/0 time: 33s job: 9 dft_time: 0
+INFO: fuzzed for 33 seconds, wrapping up soon
+INFO: exiting: 0 time: 34s

@@ -1,0 +1,53 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 575904183
+INFO: Loaded 1 modules   (95480 inline 8-bit counters): 95480 [0x6156eaaba7e8, 0x6156eaad1ce0), 
+INFO: Loaded 1 PC tables (95480 PCs): 95480 [0x6156eaad1ce0,0x6156eac46c60), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 369 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2679264.dir
+#3843: cov: 6766 ft: 15333 corp: 369 exec/s: 1921 oom/timeout/crash: 0/0/0 time: 3s job: 1 dft_time: 0
+#8434: cov: 6767 ft: 15334 corp: 370 exec/s: 1530 oom/timeout/crash: 0/0/0 time: 4s job: 2 dft_time: 0
+#12628: cov: 6768 ft: 15344 corp: 374 exec/s: 1048 oom/timeout/crash: 0/0/0 time: 8s job: 3 dft_time: 0
+#20150: cov: 6791 ft: 15695 corp: 400 exec/s: 1504 oom/timeout/crash: 0/0/0 time: 10s job: 4 dft_time: 0
+#27961: cov: 6792 ft: 15701 corp: 402 exec/s: 1301 oom/timeout/crash: 0/0/0 time: 15s job: 5 dft_time: 0
+  NEW_FUNC: 0x6156ea414940 in BitstreamRange::skip(unsigned long) crtstuff.c
+  NEW_FUNC: 0x6156ea42a3f0 in VisualSampleEntry::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x6156ea430010 in Box_VisualSampleEntry::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x6156ea4467e0 in Box_VisualSampleEntry::~Box_VisualSampleEntry() crtstuff.c
+  NEW_FUNC: 0x6156ea5845d0 in BitstreamRange::read16s() crtstuff.c
+  NEW_FUNC: 0x6156ea587050 in BitstreamRange::read_fixed_string[abi:cxx11](int) crtstuff.c
+  NEW_FUNC: 0x6156ea59fdc8 in std::shared_ptr<Box_hvc1> std::make_shared<Box_hvc1>() crtstuff.c
+  NEW_FUNC: 0x6156ea5a00d0 in std::__shared_ptr<Box_hvc1, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x6156ea605fb0 in Box_clap::get_parse_error_fatality() const crtstuff.c
+  NEW_FUNC: 0x6156ea61c7c0 in std::_Sp_counted_ptr_inplace<Box_hvc1, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x6156ea61c830 in std::_Sp_counted_ptr_inplace<Box_hvc1, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x6156ea61c9a0 in Box_hvc1::Box_hvc1() crtstuff.c
+  NEW_FUNC: 0x6156ea61cfb0 in std::enable_if<__sp_compatible_with<Box_hvc1*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_hvc1>(std::__shared_ptr<Box_hvc1, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+#39001: cov: 6855 ft: 15907 corp: 428 exec/s: 1577 oom/timeout/crash: 0/0/0 time: 18s job: 6 dft_time: 0
+#54378: cov: 6881 ft: 15996 corp: 450 exec/s: 1922 oom/timeout/crash: 0/0/0 time: 24s job: 7 dft_time: 0
+  NEW_FUNC: 0x6156ea627020 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_clli, std::allocator<void>>(Box_clli*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x6156ea6274c0 in std::_Sp_counted_ptr_inplace<Box_clli, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x6156ea627530 in std::_Sp_counted_ptr_inplace<Box_clli, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x6156ea6276a0 in std::enable_if<__sp_compatible_with<Box_clli*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_clli>(std::__shared_ptr<Box_clli, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x6156ea627aa0 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_mdcv, std::allocator<void>>(Box_mdcv*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x6156ea627ec0 in std::_Sp_counted_ptr_inplace<Box_mdcv, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x6156ea627f30 in std::_Sp_counted_ptr_inplace<Box_mdcv, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x6156ea6280a0 in std::enable_if<__sp_compatible_with<Box_mdcv*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_mdcv>(std::__shared_ptr<Box_mdcv, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+#67900: cov: 6903 ft: 16106 corp: 461 exec/s: 1502 oom/timeout/crash: 0/0/0 time: 27s job: 8 dft_time: 0
+  NEW_FUNC: 0x6156ea597bb0 in Box::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x6156ea5a2df0 in std::__shared_ptr<Box_a1lx, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x6156ea626620 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_a1lx, std::allocator<void>>(Box_a1lx*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x6156ea626a40 in std::_Sp_counted_ptr_inplace<Box_a1lx, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x6156ea626ab0 in std::_Sp_counted_ptr_inplace<Box_a1lx, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x6156ea626c20 in std::enable_if<__sp_compatible_with<Box_a1lx*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_a1lx>(std::__shared_ptr<Box_a1lx, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x6156ea7d3310 in Box_a1lx::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+#94888: cov: 6929 ft: 16274 corp: 475 exec/s: 2698 oom/timeout/crash: 0/0/0 time: 35s job: 9 dft_time: 0
+  NEW_FUNC: 0x6156ea445160 in Box_auxi::~Box_auxi() crtstuff.c
+  NEW_FUNC: 0x6156ea45f8f0 in std::__shared_ptr<Box_auxi, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x6156ea4c3db0 in std::_Sp_counted_ptr_inplace<Box_auxi, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x6156ea4c3e20 in std::_Sp_counted_ptr_inplace<Box_auxi, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x6156ea641310 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_auxi, std::allocator<void>>(Box_auxi*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x6156ea6417e0 in std::enable_if<__sp_compatible_with<Box_auxi*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_auxi>(std::__shared_ptr<Box_auxi, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x6156ea681030 in Box_cmin::AbsoluteIntrinsicMatrix::apply_imir(Box_imir const*, unsigned int, unsigned int) crtstuff.c
+INFO: fuzzed for 35 seconds, wrapping up soon
+INFO: exiting: 0 time: 36s

@@ -1,0 +1,14 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2703976981
+INFO: Loaded 1 modules   (93574 inline 8-bit counters): 93574 [0x614142399e00, 0x6141423b0b86), 
+INFO: Loaded 1 PC tables (93574 PCs): 93574 [0x6141423b0b88,0x61414251e3e8), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 453 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2721239.dir
+#1418: cov: 6728 ft: 16198 corp: 453 exec/s: 709 oom/timeout/crash: 0/0/0 time: 33s job: 1 dft_time: 0
+  NEW_FUNC: 0x614141e10690 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_amve, std::allocator<void>>(Box_amve*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x614141e10b20 in std::_Sp_counted_ptr_inplace<Box_amve, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x614141e10b90 in std::_Sp_counted_ptr_inplace<Box_amve, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x614141e10d00 in std::enable_if<__sp_compatible_with<Box_amve*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_amve>(std::__shared_ptr<Box_amve, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+INFO: fuzzed for 34 seconds, wrapping up soon
+INFO: exiting: 0 time: 34s
