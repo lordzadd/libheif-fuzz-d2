@@ -1,0 +1,22 @@
+file,line,expression,guard_nearby,status,reason
+libheif/libheif/bitstream.cc,82,"memcpy(m_owned_data, data, size)",True,patched,size==0 guard added in D3
+libheif/libheif/bitstream.cc,115,"memcpy(data, &m_data[m_position], size)",True,patched,size==0 guard added in D3 (C1 crash site)
+libheif/libheif/bitstream.cc,1075,"memcpy(m_data.data()+pos, vec.data(), vec.size())",True,patched,vec.empty() guard in StreamWriter::write
+libheif/libheif/bitstream.cc,1093,"memcpy(m_data.data()+pos, data.data(), data.size())",True,patched,data.empty() guard in StreamWriter::write
+libheif/libheif/api/libheif/heif_items.cc,172,"memcpy(*out_data, dataResult->data(), size)",False,patched,size>0 guard added in D3 (C2 crash site)
+libheif/libheif/api/libheif/heif_color.cc,143,"memcpy(out_data, profile->get_data().data(), size)",True,patched,empty() guard added in D3
+libheif/libheif/api/libheif/heif_color.cc,353,"memcpy(out_data, profile->get_data().data(), size)",True,patched,empty() guard added in D3
+libheif/libheif/codecs/hevc_boxes.cc,316,"memcpy(nal.data(), data, size)",True,patched,size>0 guard added in D3
+libheif/libheif/codecs/vvc_boxes.cc,234,"memcpy(nal.data(), data, size)",True,patched,size>0 guard added in D3
+libheif/libheif/context.cc,1907,"memcpy(data_array.data()+4, data, size)",True,patched,size>0 guard added in D3
+libheif/libheif/context.cc,1989,"memcpy(data_array.data(), data, size)",True,patched,size>0 guard added in D3
+libheif/libheif/api/libheif/heif_metadata.cc,148,"memcpy(out_data, metadata->m_data.data(), size)",True,upstream-guarded,caller checks !m_data.empty()
+libheif/libheif/file.cc,1400,"memcpy(data_array.data(), data, size)",True,upstream-guarded,upstream checks size>0 with a comment about NULL data
+libheif/libheif/api/libheif/heif_regions.cc,48,"memcpy(item_ids, region_item_ids.data(), num*4)",False,caller-guarded,api_fuzzer calls only when number_of_region_items>0
+libheif/libheif/api/libheif/heif_text.cc,71,"memcpy(item_ids, text_item_ids.data(), num*4)",False,not-reachable,api_fuzzer never calls heif_image_handle_get_list_of_text_item_ids
+libheif/libheif/api/libheif/heif_regions.cc,751,"memcpy(data, mask->mask_data.data(), size)",False,caller-guarded,api_fuzzer calls only when mask_len>0; len is mask_data.size()
+libheif/libheif/image-items/hevc.cc,178,"memcpy(nal_data.data(), data.data()+off, length)",False,not-reachable,only in encoder API set_preencoded_hevc_image; no fuzzer calls it
+libheif/libheif/image-items/hevc.cc,193,"memcpy(nal_data_with_size.data()+4, nal_data.data(), size)",False,not-reachable,same encoder-only path as above
+libheif/libheif/image-items/mask_image.cc,114,"memcpy(dst, data.data(), w*bpp*h)",False,decode-path,"requires a valid mask item with w,h>0; fuzzer seeds never reach it"
+libheif/libheif/box.cc,2181,"memcpy(extent.data.data()+off, data.data()+start, write_n)",False,write-path,append_iloc_data encoder path; write_n asserted >0
+libheif/libheif/plugins/decoder_vvdec.cc,267,"memcpy(payload, nalu.data.data(), size)",True,not-compiled,external codec disabled in build.sh

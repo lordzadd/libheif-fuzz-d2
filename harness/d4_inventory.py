@@ -70,7 +70,7 @@ def main():
     for file, line, expr, status, reason in SITES:
         src = ROOT / file
         lines = src.read_text(errors="replace").splitlines() if src.is_file() else []
-        window = "\n".join(lines[max(0, line - 6):line + 1])
+        window = "\n".join(lines[max(0, line - 16):line + 1])
         rows.append({
             "file": file, "line": line, "expression": expr,
             "guard_nearby": bool(GUARD_RE.search(window)),
