@@ -154,6 +154,7 @@ def main():
     probe_rows = []
     for name, data in sorted(generated.items()):
         path = probe_dir / (name + ".bin")
+        path.write_bytes(data)
         for build_label, fuzz_root in (("baseline", build_base), ("fixed", build_fixed)):
             for fuzzer in FUZZERS:
                 rc, text = run([str(fuzz_root / fuzzer), "-runs=1", str(path)],
