@@ -1,0 +1,19 @@
+<section id="m1" class="dark">
+<p class="eyebrow">Attack on M1 · zero-length copies</p>
+<h2>Two copy sites nobody listed</h2>
+<div style="display:grid; grid-template-columns:560px 1fr; gap:80px; align-items:start;">
+<div>
+<p class="big">67 / 81</p>
+<p class="biglabel">ordinary seed images hit C2’s exact UBSan error on the <b>patched</b> build. Unpatched: also 67.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:28px;">
+<p class="rise" style="--i:0;"><span class="hl mono">1</span>&nbsp; Listed all 81 raw <span class="mono">memcpy</span> sites in the decode path.</p>
+<p class="rise" style="--i:1;"><span class="hl mono">2</span>&nbsp; Two unguarded: the region-ID and text-ID list functions.</p>
+<p class="rise" style="--i:2;"><span class="hl mono">3</span>&nbsp; A normal API call on an image with no regions → <span class="mono">memcpy(dst, NULL, 0)</span>.</p>
+<p class="rise" style="--i:3;"><span class="hl mono">4</span>&nbsp; Upstream’s own later fix missed the same two sites.</p>
+</div>
+</div>
+<p class="small" style="margin-top:48px;">Found by reading our own diff, no fuzzing needed. Undefined behaviour with length 0: no byte is read or written.</p>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:55. Video excerpt here (up to 1 minute): demo steps 3 and 4 (C1 before/after, then the region-list bypass). M1 moved where those files fail, not how many fail. Upstream commit 72a2684e (“Never pass a NULL pointer to memcpy()”) guarded the region mask copy but not the two list copies; both are still unguarded on master. Stronger M1: one null-safe copy helper and a CI rule that rejects raw memcpy.</aside>
+</section>

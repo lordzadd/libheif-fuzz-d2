@@ -1,0 +1,14 @@
+<section id="stopped" class="alt">
+<p class="eyebrow">Who our fixes stop</p>
+<h2>Per-site patches leak their own gaps</h2>
+<table>
+<tr><th style="width:36%;">Attacker</th><th style="width:18%;">Stopped?</th><th>Why</th></tr>
+<tr><td>Replays our D3 inputs or close variants</td><td>yes</td><td>every Campaign A artifact and R1 are clean on the patched build</td></tr>
+<tr><td>Mutates blindly</td><td>at patched sites</td><td>no memory error in 28 CPU-hours, but that measures our search, not safety</td></tr>
+<tr><td>Has read our diff</td><td><b>no</b></td><td>the diff shows exactly which siblings are not covered; that is how we broke both</td></tr>
+<tr><td>Uses a different bug class</td><td>no</td><td>N1 and K2 are outside both classes</td></tr>
+</table>
+<p class="lead" style="margin-top:48px;">Structural fixes (one copy helper, one payload check per table) remove the diff-reader’s advantage for these classes.</p>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:35. The key point for section 6 of the report: a code-reading attacker beats per-site patches. Both bypasses were found by asking “where else does this pattern occur?”, which is what an attacker reading the patch would do.</aside>
+</section>

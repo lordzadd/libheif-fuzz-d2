@@ -1,0 +1,22 @@
+<section id="found" class="alt">
+<p class="eyebrow">Results</p>
+<h2>Random fuzzing found nothing. Targeted work did.</h2>
+<div style="display:grid; grid-template-columns:420px 1fr; gap:64px; align-items:start;">
+<div>
+<p class="big">28</p>
+<p class="biglabel">CPU-hours of ASan fuzzing, 204 M executions: no memory-error report</p>
+</div>
+<table>
+<tr><th style="width:12%;">ID</th><th style="width:58%;">What</th><th>Class</th></tr>
+<tr><td>C1, C2</td><td>zero-length <span class="mono">memcpy</span> with a null pointer</td><td>UB, no memory access</td></tr>
+<tr><td>R1</td><td>45-byte <span class="mono">snuc</span> box → 2 GB, seconds</td><td>denial of service</td></tr>
+<tr><td>N1</td><td>heap over-read in alpha compositing</td><td>memory safety (known advisory)</td></tr>
+<tr><td>C3</td><td>crop: handle size ≠ decoded size</td><td>API contract, consumer over-read</td></tr>
+<tr><td>K2</td><td>shift by 64 in grid alpha fill</td><td>UB (known advisory)</td></tr>
+<tr><td>U1</td><td>invalid enum value from libaom</td><td>UB, no memory impact</td></tr>
+</table>
+</div>
+<p class="small" style="margin-top:40px;">Every finding came from a different sanitizer (UBSan), a new harness, or a generated sweep, not from more CPU time.</p>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:55. The upstream harnesses are the same ones OSS-Fuzz has run for years, so 28 CPU-hours of them found no memory error. Our findings came from targeted techniques. Be honest about N1: it is a known advisory (GHSA-r7gr) that we reproduced with our own generated input, not a discovery. C3 is new but low severity: libvips and ImageMagick already guard against it.</aside>
+</section>

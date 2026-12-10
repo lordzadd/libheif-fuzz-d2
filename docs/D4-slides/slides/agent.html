@@ -1,0 +1,14 @@
+<section id="agent">
+<p class="eyebrow">How the work was done</p>
+<h2>An AI agent vs a classic pen test</h2>
+<table>
+<tr><th style="width:20%;"></th><th style="width:36%;">Classic pen test</th><th>D3/D4 with Claude Code (CVP access)</th></tr>
+<tr><td><b>Scale</b></td><td>time-boxed; tester runs tools by hand</td><td>20.5 CPU-h of new campaigns, 29 000+ generated inputs, 167 upstream fixes read</td></tr>
+<tr><td><b>Path to a lead</b></td><td>days of manual review and intuition</td><td>advisory → own reproducer in minutes; M1 bypass by diffing our own patch</td></tr>
+<tr><td><b>Evidence</b></td><td>findings written up by hand</td><td>every number scripted from raw logs and committed</td></tr>
+<tr><td><b>Judgement</b></td><td>tester and client agree scope and disclosure</td><td>scope from D1 and disclosure from our instructor: still human calls</td></tr>
+<tr><td><b>Failure mode</b></td><td>missed areas, limited time</td><td>pushed a finding to a public repo too early; over-counted until checked</td></tr>
+</table>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:55. Closing line: fast and broad, but it needed people to own the scope, the disclosure and the claims. [Team: say in your own words what CVP access changed for us in practice; the slide only names it.] Points grounded in the project: the agent ran Campaigns C, D and E on a 4-core cloud VM (13.8 + 2.9 + 3.7 CPU-hours), wrote the seed generator, three harnesses and four sweep generators, and did variant analysis over the 167 upstream commits after our pin. Human decisions it could not make: the threat model and scope (D1), and the disclosure call (our instructor). Its mistakes, caught by verification: it pushed C3 to the public repo before checking visibility; its first contract harness over-reported bit-depth “violations” the API does not promise; one proof-of-concept was optimised away by the compiler until fixed. A classic pen tester brings judgement and context the agent lacked; the agent brought volume and speed.</aside>
+</section>

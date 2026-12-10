@@ -1,0 +1,12 @@
+<section id="general">
+<p class="eyebrow">Generalization (528)</p>
+<h2>Three oracles that fit any decoder</h2>
+<div class="cols3">
+<div class="card rise" style="--i:0;"><h3>Header vs decoded</h3><p class="small">Compare every reported property with the decoded image. Applies to libpng, libavif, libjxl, FFmpeg image decoders.</p></div>
+<div class="card rise" style="--i:1;"><h3>Allocation / input size</h3><p class="small">Small <span class="mono">-max_len</span>, low <span class="mono">-malloc_limit_mb</span>. Applies to every box/TLV parser: MP4 demuxers, fonts, archives.</p></div>
+<div class="card rise" style="--i:2;"><h3>Option-aware harnesses</h3><p class="small">Put the decode API’s options in the fuzz input, as our first input byte does.</p></div>
+</div>
+<p class="lead" style="margin-top:56px;">At scale: add each oracle to existing OSS-Fuzz harnesses and measure new coverage and findings per project.</p>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:40. These are the class-level results, not libheif-specific ones. The patch-sibling problem also generalises: MVP-style signatures from each fix could find unpatched siblings automatically.</aside>
+</section>

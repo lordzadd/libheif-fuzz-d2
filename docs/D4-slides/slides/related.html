@@ -1,0 +1,12 @@
+<section id="related" class="alt">
+<p class="eyebrow">Related work (528)</p>
+<h2>What is known, and what we add</h2>
+<div class="cols">
+<div class="card"><h3>Evaluating fuzzing</h3><p class="small">Klees et al., CCS ’18; Schloegel et al., S&amp;P ’24: “no crash” measures a search. <b>Confirms:</b> our 28 CPU-h null result.</p></div>
+<div class="card"><h3>Sanitizers</h3><p class="small">Song et al., S&amp;P ’19: each sanitizer sees its own classes. <b>Confirms:</b> ASan missed 4 of our 7 findings.</p></div>
+<div class="card"><h3>Generated harnesses</h3><p class="small">FuzzGen, USENIX Sec ’20: hand-written drivers miss API surface. <b>Adds:</b> N1 and C3 sat behind options and contracts OSS-Fuzz drivers skip.</p></div>
+<div class="card"><h3>Recurring vulnerabilities</h3><p class="small">MVP, USENIX Sec ’20: fixed bugs recur in copies. <b>Adds:</b> both our bypasses are recurrences inside one codebase, and upstream’s fix too.</p></div>
+</div>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:45. SlowFuzz (CCS ’17) is also in the report for the DoS side: our simpler oracle (big allocation from a tiny input) found the M2 bypass. All papers verified; full references are in section 8 of the report.</aside>
+</section>

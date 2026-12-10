@@ -1,0 +1,14 @@
+<section id="m2">
+<p class="eyebrow">Attack on M2 · header-declared counts</p>
+<h2>Same bug, different parser family</h2>
+<div class="cols3">
+<div class="rise" style="--i:0;"><p class="big">627</p><p class="biglabel">tiny inputs (≤ 512 B) allocating > 64 MB on the patched build, in 4 sequence-table parsers M2 never touched</p></div>
+<div class="rise" style="--i:1;"><p class="big">35 B</p><p class="biglabel">one <span class="mono">stsc</span> box: 104 MB peak RSS; 237 MB with its count at the limit (release build). Also on master.</p></div>
+<div class="rise" style="--i:2;"><p class="big">627 → 0</p><p class="biglabel">with M2b: one payload check before every table allocation</p></div>
+</div>
+<div class="card" style="margin-top:56px;">
+<p class="small"><b>Regression check for M2b:</b> 51 125 sequence files from our corpora decode the same frames on both builds; no outcome changes because of M2b.</p>
+</div>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:55. Oracle: any single allocation over 64 MB from at most 512 input bytes (-max_len=512 -malloc_limit_mb=64), 1.7 CPU-hours on the d3-final build. 627 artifacts: stsc 526, stts 49, saio 42, ctts 10. R1 itself stays blocked. This is a tenth of R1’s cost on the same machine and it is a DoS, outside D1’s memory-safety claim. M2b is the stronger version we implemented.</aside>
+</section>

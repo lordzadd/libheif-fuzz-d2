@@ -1,0 +1,15 @@
+<section id="fixes">
+<p class="eyebrow">D3 mitigation</p>
+<h2>Two fixes we called “class fixes”</h2>
+<div class="cols">
+<div class="card rise" style="--i:0;"><h3>M1 · zero-length copies</h3><p class="small">Guard every zero-length <span class="mono">memcpy</span> Campaign A reached, plus the box parser’s read choke point. Campaign A artifacts that abort: <b>226 → 0</b>.</p></div>
+<div class="card rise" style="--i:1;"><h3>M2 · header-declared counts</h3><p class="small">Before sizing an array from a header count, check the payload holds it (<span class="mono">snuc</span>, <span class="mono">splz</span>, Bayer pattern).</p></div>
+</div>
+<div style="display:flex; gap:96px; align-items:flex-end; margin-top:64px;">
+<div><p class="big">2 034 MB</p><p class="biglabel">R1, 45-byte file, release build, 5.0 s</p></div>
+<p class="arrow" style="font-size:64px;">→</p>
+<div><p class="big">26 MB</p><p class="biglabel">same file with M2, 0.02 s</p></div>
+</div>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:45. M1 and M2 are what D3 submitted, so they are what D4 attacks. R1 numbers are median of 3 on our native x86 runner (D3 measured 11.9 s in an emulated container; memory is the same 2 GB). Set up the question: if these really are class fixes, we should not be able to reach the same bug another way.</aside>
+</section>

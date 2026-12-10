@@ -1,0 +1,12 @@
+<section id="target">
+<p class="eyebrow">Target and threat model</p>
+<h2>One uploaded photo, decoded by libheif</h2>
+<div class="cols3">
+<div class="card rise" style="--i:0;"><h3>Target</h3><p class="small">libheif 1.23.4, pinned at upstream <span class="mono">08075aeb</span>. Decodes HEIC/AVIF: iPhone photos in photo services, viewers, converters.</p></div>
+<div class="card rise" style="--i:1;"><h3>Attacker</h3><p class="small">Controls every byte of one image file, nothing else. Delivers it by uploading or sharing.</p></div>
+<div class="card rise" style="--i:2;"><h3>Property</h3><p class="small">Decoding must not read or write out of bounds. Denial of service was declared out of scope in D1.</p></div>
+</div>
+<p class="lead" style="margin-top:56px;">A HEIF file is a tree of boxes: item tables, properties (size, rotation, crop), codec payloads, grids, sequences.</p>
+<div class="footer"><span>libheif fuzzing · team not Claude</span><span class="pg"></span></div>
+<aside>~0:40. What libheif is and why it matters: it sits behind photo services like Immich (via libvips). Threat model: one file. Property: memory safety. DoS was explicitly out of scope, but we still report the DoS we found, labelled as such.</aside>
+</section>
