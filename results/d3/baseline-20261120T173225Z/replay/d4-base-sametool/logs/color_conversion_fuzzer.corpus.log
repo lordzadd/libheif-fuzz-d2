@@ -1,0 +1,10 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1031672346
+INFO: Loaded 1 modules   (89348 inline 8-bit counters): 89348 [0x5e38e0ebb648, 0x5e38e0ed134c), 
+INFO: Loaded 1 PC tables (89348 PCs): 89348 [0x5e38e0ed1350,0x5e38e102e390), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 258 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2737897.dir
+#30367: cov: 1645 ft: 4140 corp: 258 exec/s: 15183 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+INFO: fuzzed for 30367 iterations, wrapping up soon
+INFO: exiting: 0 time: 2s
