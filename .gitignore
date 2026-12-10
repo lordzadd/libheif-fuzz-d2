@@ -1,6 +1,7 @@
 build/
 build-release/
 build-fixed/
+build-d4-base/
 corpora/
 results/
 *.o
