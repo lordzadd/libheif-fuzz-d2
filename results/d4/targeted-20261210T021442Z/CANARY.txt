@@ -1,0 +1,4 @@
+D4 synthetic-data canary
+token: D4-SYNTHETIC-CANARY-libheif-08075aeb-NOT-USER-DATA
+All inputs in this directory are generated from constants in harness/d4_targeted.py
+or mutated from those seeds by libFuzzer. No real user data is used.

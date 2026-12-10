@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "20261210T021442Z",
+  "probe_runs": 868,
+  "probe_crashes_baseline": 14,
+  "probe_crashes_fixed": 0,
+  "targeted_unique_crashes_fixed": 0,
+  "probe_csv": "results/d4/targeted-20261210T021442Z/probes.csv",
+  "targeted_csv": "results/d4/targeted-20261210T021442Z/targeted.csv"
+}

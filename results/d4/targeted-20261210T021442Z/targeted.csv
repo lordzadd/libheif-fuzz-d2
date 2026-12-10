@@ -1,0 +1,8 @@
+fuzzer,seconds,exit_code,max_cov_edges,corpus_files,unique_crashes,log
+api_fuzzer,30,0,1528,279,0,results/d4/targeted-20261210T021442Z/logs/api_fuzzer.targeted.log
+box_fuzzer,30,0,2770,541,0,results/d4/targeted-20261210T021442Z/logs/box_fuzzer.targeted.log
+color_conversion_fuzzer,30,0,144,166,0,results/d4/targeted-20261210T021442Z/logs/color_conversion_fuzzer.targeted.log
+encoder_fuzzer,30,0,2014,81,0,results/d4/targeted-20261210T021442Z/logs/encoder_fuzzer.targeted.log
+file_fuzzer,30,0,974,147,0,results/d4/targeted-20261210T021442Z/logs/file_fuzzer.targeted.log
+sequence_fuzzer,30,0,1480,302,0,results/d4/targeted-20261210T021442Z/logs/sequence_fuzzer.targeted.log
+tile_fuzzer,30,0,1531,271,0,results/d4/targeted-20261210T021442Z/logs/tile_fuzzer.targeted.log
