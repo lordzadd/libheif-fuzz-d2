@@ -60,7 +60,12 @@ SITES = [
      "not-compiled", "external codec disabled in build.sh"),
 ]
 
-GUARD_RE = re.compile(r"if\s*\(\s*(size|n)\s*==\s*0|if\s*\(\s*(size|n)\s*>\s*0|empty\(\)")
+GUARD_RE = re.compile(
+    r"if\s*\(\s*(size|n)\s*==\s*0"
+    r"|if\s*\(\s*(size|n)\s*>\s*0"
+    r"|if\s*\(\s*[\w>\-\.]*size\(\)\s*>\s*0"
+    r"|empty\(\)"
+)
 
 
 def main():

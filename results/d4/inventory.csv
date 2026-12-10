@@ -3,7 +3,7 @@ libheif/libheif/bitstream.cc,82,"memcpy(m_owned_data, data, size)",True,patched,
 libheif/libheif/bitstream.cc,115,"memcpy(data, &m_data[m_position], size)",True,patched,size==0 guard added in D3 (C1 crash site)
 libheif/libheif/bitstream.cc,1075,"memcpy(m_data.data()+pos, vec.data(), vec.size())",True,patched,vec.empty() guard in StreamWriter::write
 libheif/libheif/bitstream.cc,1093,"memcpy(m_data.data()+pos, data.data(), data.size())",True,patched,data.empty() guard in StreamWriter::write
-libheif/libheif/api/libheif/heif_items.cc,172,"memcpy(*out_data, dataResult->data(), size)",False,patched,size>0 guard added in D3 (C2 crash site)
+libheif/libheif/api/libheif/heif_items.cc,172,"memcpy(*out_data, dataResult->data(), size)",True,patched,size>0 guard added in D3 (C2 crash site)
 libheif/libheif/api/libheif/heif_color.cc,143,"memcpy(out_data, profile->get_data().data(), size)",True,patched,empty() guard added in D3
 libheif/libheif/api/libheif/heif_color.cc,353,"memcpy(out_data, profile->get_data().data(), size)",True,patched,empty() guard added in D3
 libheif/libheif/codecs/hevc_boxes.cc,316,"memcpy(nal.data(), data, size)",True,patched,size>0 guard added in D3
