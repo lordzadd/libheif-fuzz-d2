@@ -1,0 +1,12 @@
+{
+  "timestamp_utc": "20261210T021442Z",
+  "seed_count": 62,
+  "target_seconds_per_fuzzer": 30,
+  "fork_workers": 2,
+  "builds": {
+    "baseline": "build/fuzzing",
+    "fixed": "build-fixed/fuzzing"
+  },
+  "toolchain": "same as D3 (Clang 21, libFuzzer, ASan+UBSan)",
+  "output_dir": "results/d4/targeted-20261210T021442Z"
+}

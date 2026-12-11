@@ -1,0 +1,12 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1819964112
+INFO: Loaded 1 modules   (109834 inline 8-bit counters): 109834 [0x5c12cbca7180, 0x5c12cbcc1e8a), 
+INFO: Loaded 1 PC tables (109834 PCs): 109834 [0x5c12cbcc1e90,0x5c12cbe6ef30), 
+/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build/fuzzing/encoder_fuzzer: Running 1 inputs 1 time(s) each.
+Running: /mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/results/d4/targeted-20261210T021442Z/probes/empty_box_only.bin
+Executed /mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/results/d4/targeted-20261210T021442Z/probes/empty_box_only.bin in 124 ms
+***
+*** NOTE: fuzzing was not performed, you have only
+***       executed the target code on a fixed set of inputs.
+***

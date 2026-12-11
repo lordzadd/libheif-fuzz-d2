@@ -6,6 +6,7 @@ build-cov/
 build-patched/
 build-baseline/
 build-master/
+build-d4-base/
 corpora/
 results/
 *.o

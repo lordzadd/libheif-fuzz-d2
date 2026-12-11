@@ -1,0 +1,27 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1198690184
+INFO: Loaded 1 modules   (95480 inline 8-bit counters): 95480 [0x5d7fc91307e8, 0x5d7fc9147ce0), 
+INFO: Loaded 1 PC tables (95480 PCs): 95480 [0x5d7fc9147ce0,0x5d7fc92bcc60), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 691 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2681037.dir
+#2058: cov: 7265 ft: 18473 corp: 691 exec/s: 1029 oom/timeout/crash: 0/0/0 time: 4s job: 1 dft_time: 0
+#5351: cov: 7265 ft: 18473 corp: 691 exec/s: 1097 oom/timeout/crash: 0/0/0 time: 5s job: 2 dft_time: 0
+#11052: cov: 7265 ft: 18482 corp: 695 exec/s: 1425 oom/timeout/crash: 0/0/0 time: 8s job: 3 dft_time: 0
+#15325: cov: 7341 ft: 18585 corp: 700 exec/s: 854 oom/timeout/crash: 0/0/0 time: 11s job: 4 dft_time: 0
+#24629: cov: 7372 ft: 18632 corp: 711 exec/s: 1550 oom/timeout/crash: 0/0/0 time: 15s job: 5 dft_time: 0
+  NEW_FUNC: 0x5d7fc8bff8e0 in BitReader::get_bits16(int) crtstuff.c
+  NEW_FUNC: 0x5d7fc8c43cc0 in Box_mdcv::Box_mdcv() crtstuff.c
+  NEW_FUNC: 0x5d7fc8c9ef10 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_ndwt, std::allocator<void>>(Box_ndwt*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5d7fc8c9f3d0 in std::_Sp_counted_ptr_inplace<Box_ndwt, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5d7fc8c9f440 in std::_Sp_counted_ptr_inplace<Box_ndwt, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+#35543: cov: 7413 ft: 18690 corp: 720 exec/s: 1559 oom/timeout/crash: 0/0/0 time: 19s job: 6 dft_time: 0
+#46966: cov: 7413 ft: 18701 corp: 728 exec/s: 1427 oom/timeout/crash: 0/0/0 time: 25s job: 7 dft_time: 0
+#58697: cov: 7413 ft: 18725 corp: 731 exec/s: 1303 oom/timeout/crash: 0/0/0 time: 29s job: 8 dft_time: 0
+#75147: cov: 7415 ft: 18777 corp: 743 exec/s: 1645 oom/timeout/crash: 0/0/0 time: 36s job: 9 dft_time: 0
+  NEW_FUNC: 0x5d7fc8963810 in std::_Rb_tree_node<unsigned int>* std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int>>::_M_copy<false, std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int>>::_Alloc_node>(std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int>> const&, std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int>>::_Alloc_node&) crtstuff.c
+  NEW_FUNC: 0x5d7fc8971b20 in ImageItem_Grid::decode_compressed_image(heif_decoding_options const&, bool, unsigned int, unsigned int, DecodeTraversalState) const crtstuff.c
+  NEW_FUNC: 0x5d7fc8972690 in ImageItem_Grid::decode_grid_tile(heif_decoding_options const&, unsigned int, unsigned int, DecodeTraversalState) const crtstuff.c
+  NEW_FUNC: 0x5d7fc8980ab0 in ImageItem_Grid::get_heif_image_tiling() const crtstuff.c
+INFO: fuzzed for 36 seconds, wrapping up soon
+INFO: exiting: 0 time: 36s

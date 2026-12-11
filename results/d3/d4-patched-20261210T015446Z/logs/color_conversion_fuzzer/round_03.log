@@ -1,0 +1,21 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3712191218
+INFO: Loaded 1 modules   (89356 inline 8-bit counters): 89356 [0x5633c3567608, 0x5633c357d314), 
+INFO: Loaded 1 PC tables (89356 PCs): 89356 [0x5633c357d318,0x5633c36da3d8), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 175 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2679824.dir
+#20494: cov: 1571 ft: 3796 corp: 175 exec/s: 10247 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+#65374: cov: 1575 ft: 3805 corp: 178 exec/s: 14960 oom/timeout/crash: 0/0/0 time: 3s job: 2 dft_time: 0
+  NEW_FUNC: 0x5633c2e348a0 in Op_YCbCr420_to_RGB24::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x5633c2e46950 in Op_RGB24_32_to_RGB::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+#116663: cov: 1612 ft: 3855 corp: 185 exec/s: 12822 oom/timeout/crash: 0/0/0 time: 6s job: 3 dft_time: 0
+#176536: cov: 1618 ft: 3870 corp: 189 exec/s: 11974 oom/timeout/crash: 0/0/0 time: 10s job: 4 dft_time: 0
+#236550: cov: 1618 ft: 3880 corp: 196 exec/s: 10002 oom/timeout/crash: 0/0/0 time: 13s job: 5 dft_time: 0
+#311747: cov: 1625 ft: 3933 corp: 210 exec/s: 10742 oom/timeout/crash: 0/0/0 time: 17s job: 6 dft_time: 0
+#379105: cov: 1638 ft: 4013 corp: 233 exec/s: 8419 oom/timeout/crash: 0/0/0 time: 21s job: 7 dft_time: 0
+#482600: cov: 1638 ft: 4042 corp: 245 exec/s: 11499 oom/timeout/crash: 0/0/0 time: 27s job: 8 dft_time: 0
+#593145: cov: 1642 ft: 4066 corp: 254 exec/s: 11054 oom/timeout/crash: 0/0/0 time: 32s job: 9 dft_time: 0
+  NEW_FUNC: 0x5633c2e2f130 in Op_YCbCr_to_RGB<unsigned short>::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+INFO: fuzzed for 32 seconds, wrapping up soon
+INFO: exiting: 0 time: 32s

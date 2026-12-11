@@ -1,0 +1,10 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2072450794
+INFO: Loaded 1 modules   (95471 inline 8-bit counters): 95471 [0x5e07ae124808, 0x5e07ae13bcf7), 
+INFO: Loaded 1 PC tables (95471 PCs): 95471 [0x5e07ae13bcf8,0x5e07ae2b0be8), 
+/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-d4-base/fuzzing/api_fuzzer: Running 1 inputs 1 time(s) each.
+Running: /mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/results/d3/baseline-20261120T173225Z/artifacts/api_fuzzer/crash-b7beb8659865bf5d34d24ad989d346a7689087dc
+/tmp/opencode/d4-baseline-src/libheif/libheif/api/libheif/heif_items.cc:170:23: runtime error: null pointer passed as argument 2, which is declared to never be null
+/usr/include/string.h:44:28: note: nonnull attribute specified here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /tmp/opencode/d4-baseline-src/libheif/libheif/api/libheif/heif_items.cc:170:23 

@@ -1,0 +1,18 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1983087497
+INFO: Loaded 1 modules   (89356 inline 8-bit counters): 89356 [0x5b3c589f7608, 0x5b3c58a0d314), 
+INFO: Loaded 1 PC tables (89356 PCs): 89356 [0x5b3c58a0d318,0x5b3c58b6a3d8), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 255 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2680341.dir
+#17373: cov: 1675 ft: 4144 corp: 255 exec/s: 8686 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+#37841: cov: 1675 ft: 4149 corp: 257 exec/s: 6822 oom/timeout/crash: 0/0/0 time: 4s job: 2 dft_time: 0
+#81742: cov: 1675 ft: 4151 corp: 258 exec/s: 10975 oom/timeout/crash: 0/0/0 time: 7s job: 3 dft_time: 0
+#134066: cov: 1675 ft: 4160 corp: 261 exec/s: 10464 oom/timeout/crash: 0/0/0 time: 9s job: 4 dft_time: 0
+#188561: cov: 1675 ft: 4174 corp: 267 exec/s: 9082 oom/timeout/crash: 0/0/0 time: 13s job: 5 dft_time: 0
+#264964: cov: 1675 ft: 4184 corp: 272 exec/s: 10914 oom/timeout/crash: 0/0/0 time: 16s job: 6 dft_time: 0
+#344752: cov: 1675 ft: 4202 corp: 279 exec/s: 9973 oom/timeout/crash: 0/0/0 time: 21s job: 7 dft_time: 0
+#450545: cov: 1675 ft: 4225 corp: 290 exec/s: 11754 oom/timeout/crash: 0/0/0 time: 26s job: 8 dft_time: 0
+#573425: cov: 1675 ft: 4233 corp: 297 exec/s: 12288 oom/timeout/crash: 0/0/0 time: 32s job: 9 dft_time: 0
+INFO: fuzzed for 32 seconds, wrapping up soon
+INFO: exiting: 0 time: 32s

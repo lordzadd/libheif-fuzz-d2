@@ -1,0 +1,18 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3541710884
+INFO: Loaded 1 modules   (91191 inline 8-bit counters): 91191 [0x6006ff8b8b80, 0x6006ff8cefb7), 
+INFO: Loaded 1 PC tables (91191 PCs): 91191 [0x6006ff8cefb8,0x6006ffa33328), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 621 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2716197.dir
+#2648: cov: 7486 ft: 17027 corp: 621 exec/s: 1324 oom/timeout/crash: 0/0/0 time: 13s job: 1 dft_time: 0
+#8072: cov: 7494 ft: 17066 corp: 628 exec/s: 1808 oom/timeout/crash: 0/0/0 time: 15s job: 2 dft_time: 0
+  NEW_FUNC: 0x6006ff25b610 in unc_decoder_block_pixel_interleave::get_tile_data_sizes() const crtstuff.c
+  NEW_FUNC: 0x6006ff25ea90 in unc_decoder_factory_block_pixel_interleave::create(unsigned int, unsigned int, std::shared_ptr<Box_cmpd const> const&, std::shared_ptr<Box_uncC const> const&, std::vector<unsigned int, std::allocator<unsigned int>> const&) const crtstuff.c
+  NEW_FUNC: 0x6006ff25ebf0 in unc_decoder_block_pixel_interleave::~unc_decoder_block_pixel_interleave() crtstuff.c
+#13766: cov: 7505 ft: 17100 corp: 642 exec/s: 1423 oom/timeout/crash: 0/0/0 time: 18s job: 3 dft_time: 0
+#20477: cov: 7505 ft: 17104 corp: 646 exec/s: 1342 oom/timeout/crash: 0/0/0 time: 21s job: 4 dft_time: 0
+#27151: cov: 7505 ft: 17131 corp: 658 exec/s: 1112 oom/timeout/crash: 0/0/0 time: 25s job: 5 dft_time: 0
+#39737: cov: 7507 ft: 17170 corp: 666 exec/s: 1798 oom/timeout/crash: 0/0/0 time: 29s job: 6 dft_time: 0
+INFO: fuzzed for 30 seconds, wrapping up soon
+INFO: exiting: 0 time: 30s

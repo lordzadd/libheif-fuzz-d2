@@ -1,0 +1,8 @@
+fuzzer,covered_funcs,uncovered_funcs,exit_code,report,corpus_files_replayed,crash_units_filtered
+api_fuzzer,1330,3651,0,results/d3/d4-patched-20261210T015446Z/coverage/api_fuzzer.txt,945,0
+box_fuzzer,720,4108,0,results/d3/d4-patched-20261210T015446Z/coverage/box_fuzzer.txt,830,0
+color_conversion_fuzzer,209,4621,0,results/d3/d4-patched-20261210T015446Z/coverage/color_conversion_fuzzer.txt,499,0
+encoder_fuzzer,403,4454,0,results/d3/d4-patched-20261210T015446Z/coverage/encoder_fuzzer.txt,151,0
+file_fuzzer,1387,3467,0,results/d3/d4-patched-20261210T015446Z/coverage/file_fuzzer.txt,898,0
+sequence_fuzzer,979,3861,0,results/d3/d4-patched-20261210T015446Z/coverage/sequence_fuzzer.txt,974,0
+tile_fuzzer,1233,3715,0,results/d3/d4-patched-20261210T015446Z/coverage/tile_fuzzer.txt,577,0

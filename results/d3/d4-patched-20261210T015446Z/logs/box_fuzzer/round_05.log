@@ -1,0 +1,43 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2759242468
+INFO: Loaded 1 modules   (89255 inline 8-bit counters): 89255 [0x64bd68f6e1a8, 0x64bd68f83e4f), 
+INFO: Loaded 1 PC tables (89255 PCs): 89255 [0x64bd68f83e50,0x64bd690e08c0), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 521 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2680960.dir
+#6814: cov: 3520 ft: 9136 corp: 521 exec/s: 3407 oom/timeout/crash: 0/0/0 time: 3s job: 1 dft_time: 0
+  NEW_FUNC: 0x64bd68736820 in std::__shared_ptr<Box_lsel, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x64bd68769e10 in Box_lsel::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x64bd68769e90 in Box_lsel::dump[abi:cxx11](Indent&) const crtstuff.c
+  NEW_FUNC: 0x64bd687a56e0 in Box_lsel::debug_box_name() const crtstuff.c
+  NEW_FUNC: 0x64bd687cd2c0 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_lsel, std::allocator<void>>(Box_lsel*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x64bd687cd700 in std::_Sp_counted_ptr_inplace<Box_lsel, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x64bd687cd770 in std::_Sp_counted_ptr_inplace<Box_lsel, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x64bd687cd8e0 in std::enable_if<__sp_compatible_with<Box_lsel*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_lsel>(std::__shared_ptr<Box_lsel, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+#14008: cov: 3539 ft: 9156 corp: 522 exec/s: 2398 oom/timeout/crash: 0/0/0 time: 4s job: 2 dft_time: 0
+#31530: cov: 3541 ft: 9158 corp: 524 exec/s: 4380 oom/timeout/crash: 0/0/0 time: 9s job: 3 dft_time: 0
+#51703: cov: 3541 ft: 9159 corp: 525 exec/s: 4034 oom/timeout/crash: 0/0/0 time: 10s job: 4 dft_time: 0
+  NEW_FUNC: 0x64bd68746bb0 in std::__shared_ptr<Box_saio, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x64bd687f7a30 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_saio, std::allocator<void>>(Box_saio*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x64bd687f7ed0 in std::_Sp_counted_ptr_inplace<Box_saio, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x64bd687f7f40 in std::_Sp_counted_ptr_inplace<Box_saio, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x64bd687f80b0 in std::enable_if<__sp_compatible_with<Box_saio*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_saio>(std::__shared_ptr<Box_saio, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x64bd68b1ec40 in Box_saio::~Box_saio() crtstuff.c
+#78750: cov: 3555 ft: 9195 corp: 530 exec/s: 4507 oom/timeout/crash: 0/0/0 time: 15s job: 5 dft_time: 0
+#102601: cov: 3556 ft: 9204 corp: 534 exec/s: 3407 oom/timeout/crash: 0/0/0 time: 17s job: 6 dft_time: 0
+  NEW_FUNC: 0x64bd68745830 in std::__shared_ptr<Box_edts, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x64bd687f3690 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_edts, std::allocator<void>>(Box_edts*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x64bd687f3ad0 in std::_Sp_counted_ptr_inplace<Box_edts, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x64bd687f3b40 in std::_Sp_counted_ptr_inplace<Box_edts, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x64bd687f40a0 in std::enable_if<__sp_compatible_with<Box_edts*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_edts>(std::__shared_ptr<Box_edts, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+#139555: cov: 3566 ft: 9222 corp: 538 exec/s: 4619 oom/timeout/crash: 0/0/0 time: 24s job: 7 dft_time: 0
+  NEW_FUNC: 0x64bd68998b30 in Box_pclr::PaletteEntry& std::vector<Box_pclr::PaletteEntry, std::allocator<Box_pclr::PaletteEntry>>::emplace_back<Box_pclr::PaletteEntry>(Box_pclr::PaletteEntry&&) crtstuff.c
+#179211: cov: 3574 ft: 9243 corp: 544 exec/s: 4406 oom/timeout/crash: 0/0/0 time: 27s job: 8 dft_time: 0
+  NEW_FUNC: 0x64bd68bae310 in Box_gimi_component_content_ids::dump[abi:cxx11](Indent&) const crtstuff.c
+  NEW_FUNC: 0x64bd68bb0180 in Box_gimi_component_content_ids::debug_box_name() const crtstuff.c
+#244171: cov: 3580 ft: 9344 corp: 549 exec/s: 6496 oom/timeout/crash: 0/0/0 time: 35s job: 9 dft_time: 0
+  NEW_FUNC: 0x64bd6892b7c8 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>* std::__relocate_a_1<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>*, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>&) (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/box_fuzzer+0x6fe7c8)
+  NEW_FUNC: 0x64bd68bb5c80 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>& std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::emplace_back<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&&) crtstuff.c
+  NEW_FUNC: 0x64bd68bb6010 in void std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>::_M_realloc_append<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&&) crtstuff.c
+INFO: fuzzed for 35 seconds, wrapping up soon
+INFO: exiting: 0 time: 35s

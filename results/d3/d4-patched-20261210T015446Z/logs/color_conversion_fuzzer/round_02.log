@@ -1,0 +1,34 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4077278678
+INFO: Loaded 1 modules   (89356 inline 8-bit counters): 89356 [0x61fe4d3c4608, 0x61fe4d3da314), 
+INFO: Loaded 1 PC tables (89356 PCs): 89356 [0x61fe4d3da318,0x61fe4d5373d8), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 57 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2679235.dir
+#43661: cov: 1082 ft: 2042 corp: 57 exec/s: 21830 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+#108693: cov: 1084 ft: 2091 corp: 59 exec/s: 21677 oom/timeout/crash: 0/0/0 time: 3s job: 2 dft_time: 0
+#153597: cov: 1084 ft: 2091 corp: 59 exec/s: 11226 oom/timeout/crash: 0/0/0 time: 6s job: 3 dft_time: 0
+#234649: cov: 1085 ft: 2158 corp: 69 exec/s: 16210 oom/timeout/crash: 0/0/0 time: 8s job: 4 dft_time: 0
+#327474: cov: 1085 ft: 2172 corp: 71 exec/s: 15470 oom/timeout/crash: 0/0/0 time: 13s job: 5 dft_time: 0
+  NEW_FUNC: 0x61fe4cc7ef90 in Op_RGB24_32_to_YCbCr::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4cc83f58 in set_chroma_pixels(unsigned char*, unsigned char*, unsigned char, unsigned char, unsigned char, RGB_to_YCbCr_coefficients const&, bool) crtstuff.c
+  NEW_FUNC: 0x61fe4cc992f0 in Op_RGB_to_RGB24_32::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4cca73d0 in Op_mono_to_YCbCr420::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4cca9b00 in Op_mono_to_RGB24_32::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4ccc9a20 in Op_YCbCr420_bilinear_to_YCbCr444<unsigned char>::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+#397217: cov: 1249 ft: 2663 corp: 101 exec/s: 9963 oom/timeout/crash: 0/0/0 time: 16s job: 6 dft_time: 0
+  NEW_FUNC: 0x61fe4cc9c170 in Op_RGB_HDR_to_RRGGBBaa_BE::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4ccabda0 in Op_to_hdr_planes::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4ccbb430 in Op_YCbCr444_to_YCbCr420_average<unsigned char>::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4ccc3af0 in Op_YCbCr444_to_YCbCr422_average<unsigned char>::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+#498468: cov: 1364 ft: 2962 corp: 115 exec/s: 12656 oom/timeout/crash: 0/0/0 time: 22s job: 7 dft_time: 0
+  NEW_FUNC: 0x61fe4cb89b80 in HeifPixelImage::copy_new_channel_from(std::shared_ptr<HeifPixelImage const> const&, heif_channel, heif_channel, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x61fe4cbe7948 in get_YCbCr_to_RGB_coefficients(unsigned short, unsigned short) crtstuff.c
+  NEW_FUNC: 0x61fe4cc939b0 in Op_YCbCr420_to_RGB32::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4cc95f30 in Op_YCbCr420_to_RRGGBBaa::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4cca5bd0 in Op_RRGGBBaa_swap_endianness::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+  NEW_FUNC: 0x61fe4ccaf600 in Op_drop_alpha_plane::convert_colorspace(std::shared_ptr<HeifPixelImage const> const&, ColorState const&, ColorState const&, heif_color_conversion_options const&, heif_color_conversion_options_ext const&, heif_security_limits const*) const crtstuff.c
+#605926: cov: 1533 ft: 3567 corp: 143 exec/s: 11939 oom/timeout/crash: 0/0/0 time: 25s job: 8 dft_time: 0
+#723679: cov: 1537 ft: 3606 corp: 154 exec/s: 11775 oom/timeout/crash: 0/0/0 time: 33s job: 9 dft_time: 0
+INFO: fuzzed for 33 seconds, wrapping up soon
+INFO: exiting: 0 time: 33s

@@ -1,0 +1,18 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2228818794
+INFO: Loaded 1 modules   (89247 inline 8-bit counters): 89247 [0x62bc136921e8, 0x62bc136a7e87), 
+INFO: Loaded 1 PC tables (89247 PCs): 89247 [0x62bc136a7e88,0x62bc13804878), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 562 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2737787.dir
+#12801: cov: 4033 ft: 9338 corp: 562 exec/s: 6400 oom/timeout/crash: 0/0/0 time: 4s job: 1 dft_time: 0
+  NEW_FUNC: 0x62bc12e6ce50 in std::__shared_ptr<Box_prfr, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x62bc12f207d0 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_prfr, std::allocator<void>>(Box_prfr*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x62bc12f20c90 in std::_Sp_counted_ptr_inplace<Box_prfr, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x62bc12f20d00 in std::_Sp_counted_ptr_inplace<Box_prfr, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x62bc12f20e70 in std::enable_if<__sp_compatible_with<Box_prfr*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_prfr>(std::__shared_ptr<Box_prfr, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x62bc133a65f0 in Box_prfr::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x62bc133a68a0 in Box_prfr::dump[abi:cxx11](Indent&) const crtstuff.c
+  NEW_FUNC: 0x62bc133a7af0 in Box_prfr::debug_box_name() const crtstuff.c
+INFO: fuzzed for 12801 iterations, wrapping up soon
+INFO: exiting: 0 time: 4s

@@ -1,0 +1,54 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3820135363
+INFO: Loaded 1 modules   (89670 inline 8-bit counters): 89670 [0x55fa92fbbd78, 0x55fa92fd1bbe), 
+INFO: Loaded 1 PC tables (89670 PCs): 89670 [0x55fa92fd1bc0,0x55fa93130020), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 410 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2694784.dir
+#10398: cov: 4837 ft: 10621 corp: 410 exec/s: 5199 oom/timeout/crash: 0/0/0 time: 6s job: 1 dft_time: 0
+  NEW_FUNC: 0x55fa929bb0c0 in ImageItem_Error::get_luma_bits_per_pixel() const crtstuff.c
+#24222: cov: 4840 ft: 10636 corp: 416 exec/s: 4608 oom/timeout/crash: 0/0/0 time: 7s job: 2 dft_time: 0
+#47570: cov: 4840 ft: 10655 corp: 419 exec/s: 5837 oom/timeout/crash: 0/0/0 time: 11s job: 3 dft_time: 0
+  NEW_FUNC: 0x55fa9287dd20 in BitReader::get_bits32s() crtstuff.c
+  NEW_FUNC: 0x55fa9287ebb0 in BitReader::skip_bits(int) crtstuff.c
+  NEW_FUNC: 0x55fa9289abc0 in std::__shared_ptr<Box_clli, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x55fa9289af00 in std::__shared_ptr<Box_mdcv, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x55fa9289b240 in std::__shared_ptr<Box_amve, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x55fa9289b580 in std::__shared_ptr<Box_ndwt, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x55fa928c9850 in Box_mdcv::Box_mdcv() crtstuff.c
+  NEW_FUNC: 0x55fa928caf40 in Box_amve::Box_amve() crtstuff.c
+  NEW_FUNC: 0x55fa928cce10 in Box_cclv::Box_cclv() crtstuff.c
+  NEW_FUNC: 0x55fa928cd1e0 in Box_cclv::set_primaries(int, int, int, int, int, int) crtstuff.c
+  NEW_FUNC: 0x55fa92926560 in std::_Sp_counted_ptr_inplace<Box_mdcv, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x55fa929265d0 in std::_Sp_counted_ptr_inplace<Box_mdcv, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x55fa92926fd0 in std::_Sp_counted_ptr_inplace<Box_amve, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x55fa92927040 in std::_Sp_counted_ptr_inplace<Box_amve, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x55fa929275b0 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_ndwt, std::allocator<void>>(Box_ndwt*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x55fa92927a70 in std::_Sp_counted_ptr_inplace<Box_ndwt, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x55fa92927ae0 in std::_Sp_counted_ptr_inplace<Box_ndwt, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x55fa92d156e8 in std::shared_ptr<Box_mdcv> std::make_shared<Box_mdcv>() crtstuff.c
+  NEW_FUNC: 0x55fa92d159f8 in std::shared_ptr<Box_cclv> std::make_shared<Box_cclv>() crtstuff.c
+  NEW_FUNC: 0x55fa92d15d08 in std::shared_ptr<Box_amve> std::make_shared<Box_amve>() crtstuff.c
+  NEW_FUNC: 0x55fa92d4f0a0 in std::__shared_ptr<Box_clli, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<Box_clli, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x55fa92d4f440 in std::__shared_ptr<Box_mdcv, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<Box_mdcv, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x55fa92d4f7e0 in std::__shared_ptr<Box_cclv, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<Box_cclv, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x55fa92d4fb80 in std::__shared_ptr<Box_cclv, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x55fa92d4fec0 in std::__shared_ptr<Box_amve, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<Box_amve, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x55fa92d50260 in std::__shared_ptr<Box_ndwt, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<Box_ndwt, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x55fa92d506d0 in std::_Sp_counted_ptr_inplace<Box_cclv, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x55fa92d50740 in std::_Sp_counted_ptr_inplace<Box_cclv, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+#62173: cov: 5021 ft: 10913 corp: 440 exec/s: 2920 oom/timeout/crash: 0/0/0 time: 12s job: 4 dft_time: 0
+  NEW_FUNC: 0x55fa92bbd6e0 in ImageItem_Grid::get_infe_type() const crtstuff.c
+#99509: cov: 5062 ft: 11363 corp: 474 exec/s: 6222 oom/timeout/crash: 0/0/0 time: 17s job: 5 dft_time: 0
+  NEW_FUNC: 0x55fa9289a880 in std::__shared_ptr<Box_a1lx, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x55fa92924cc0 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_a1lx, std::allocator<void>>(Box_a1lx*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x55fa929250e0 in std::_Sp_counted_ptr_inplace<Box_a1lx, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x55fa92925150 in std::_Sp_counted_ptr_inplace<Box_a1lx, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x55fa929252c0 in std::enable_if<__sp_compatible_with<Box_a1lx*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_a1lx>(std::__shared_ptr<Box_a1lx, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x55fa92b21dd0 in Box_a1lx::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+#118181: cov: 5079 ft: 11407 corp: 485 exec/s: 2667 oom/timeout/crash: 0/0/0 time: 20s job: 6 dft_time: 0
+#144499: cov: 5112 ft: 11847 corp: 534 exec/s: 3289 oom/timeout/crash: 0/0/0 time: 26s job: 7 dft_time: 0
+#172940: cov: 5142 ft: 12032 corp: 570 exec/s: 3160 oom/timeout/crash: 0/0/0 time: 30s job: 8 dft_time: 0
+  NEW_FUNC: 0x55fa92cd4e10 in std::vector<unsigned char, std::allocator<unsigned char>>::operator=(std::vector<unsigned char, std::allocator<unsigned char>>&&) crtstuff.c
+INFO: fuzzed for 30 seconds, wrapping up soon
+INFO: exiting: 0 time: 30s

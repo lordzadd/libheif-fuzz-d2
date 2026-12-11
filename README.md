@@ -24,7 +24,8 @@ images. No upstream regression-test input is used.
 |---|---|
 | `d3-baseline` (`1f847a0`) | pinned libheif, harnesses, Campaign A/B raw results, no mitigation |
 | `d3-final` (`f0ff42e`) | D3 submission: pinned + mitigations **M1** and **M2** |
-| `d3-review` (this branch) | Campaigns C-E, mitigations M3/M4 (after D3), the D4 report |
+| `d4` (this branch, final) | everything below: `d3-review` (Campaigns C-E, M3/M4/M2b, the D4 report) merged with the `d4` work (Campaign E2, probes, inventory, same-toolchain replay) |
+| `d3-review` | Campaigns C-E and the D4 report before the merge |
 
 The vendored `libheif/` on this branch is `d3-final` + M3 + M4.
 `git diff 4cb65ae d3-baseline -- libheif` is empty (the pinned tree is unmodified).
@@ -37,7 +38,7 @@ without Docker.
 ```sh
 git clone https://github.com/lordzadd/libheif-fuzz-d2.git
 cd libheif-fuzz-d2
-git checkout d3-review
+git checkout d4
 bash scripts/cloud_setup.sh     # apt: clang-18, cmake, libde265/x265/aom/zlib/brotli dev; builds ./build
 ```
 
@@ -82,6 +83,9 @@ after M1, the attack on M1, and prints the result tables.
 The demo video `docs/D4-demo.mp4` (1 min 52 s, no audio) is a live run of
 `scripts/record_demo.sh` (the same commands, one screen per step, plus M2b),
 captured with `script -t` and rendered by `harness/d3/tools/render_demo_video.js`.
+An earlier 85-s recording of the M1 replay, `docs/demo.mp4`, is made by
+`bash scripts/record_demo_m1.sh docs/demo.mp4` (needs `xterm`, `xwininfo` and
+GStreamer `ximagesrc`/`x264enc`/`mp4mux`; commands in `scripts/demo_run.sh`).
 
 ## 4. Reproduce each number
 
@@ -91,7 +95,8 @@ Every table in the report is printed by
 python3 harness/d3/tables_d3.py     # writes results/D3_tables.md
 ```
 
-from the raw files listed below. Each row says which command produced the raw data.
+from the raw files listed below. The Campaign A, E2, probe and replay tables are
+printed by `python3 harness/tables.py results/d3/baseline-20261120T173225Z`. Each row says which command produced the raw data.
 
 | Report item | Command | Raw results |
 |---|---|---|
@@ -106,6 +111,10 @@ from the raw files listed below. Each row says which command produced the raw da
 | C3 reproducer and release-build leak | `harness/d3/tools/handle_size_consumer.c` (see `results/long3/clap/consumer_runs.txt`) | `results/long3/clap/` |
 | Attack on M1 (67/81) | `python3 harness/d3/sweep_run.py --bin build-ubsan-d3final/fuzzing/api_lists_fuzzer --inputs <81 committed seeds>` | `results/long4/m1_api_lists/` |
 | Attack on M2 (35 B -> 237 MB) | `campaign.py --run long4c --build build-asan-d3final/fuzzing --alloc box_fuzzer=1,file_fuzzer=1 --max-len 512 --extra-flags=-malloc_limit_mb=64`; `measure_rss.py` | `results/long4c/`, `results/long4/m2_seqtables/` |
+| Campaign E2: Campaign A repeated on the patched build (0.317 CPU-h, 0 crashes) | `BUILD_DIR=$PWD/build-fixed bash scripts/build.sh` on the `d3-final` source; `D3_LABEL=d4-patched D3_BUILD_DIR=build-fixed python3 harness/campaign.py` | `results/d3/d4-patched-20261210T015446Z/` |
+| 868 zero-length probes (14 vs 0) and guided fuzzing | `D4_TARGET_SECONDS=30 python3 harness/d4_targeted.py` | `results/d4/targeted-20261210T021442Z/` |
+| Static inventory (21 `memcpy` sites) | `python3 harness/d4_inventory.py` | `results/d4/inventory.csv` |
+| Same-toolchain replay (226 vs 0) | rebuild `4cb65ae` with Clang 21 into `build-d4-base/` (`git archive 4cb65ae libheif scripts harness \| tar -x -C /tmp/d4-src`, then `BUILD_DIR=<repo>/build-d4-base bash scripts/build.sh` there); `D3_CAMPAIGN_DIR=results/d3/baseline-20261120T173225Z D3_LABEL=d4-base-sametool D3_BUILD_DIR=build-d4-base python3 harness/replay.py` | `results/d3/baseline-20261120T173225Z/replay/d4-base-sametool/` |
 | Campaign E UBSan (d3-final) | `campaign.py --run long4d --build build-ubsan-d3final/fuzzing --alloc file_fuzzer=1,api_fuzzer=1` | `results/long4d/` |
 
 Every phase writes `campaign_summary.json` (CPU time from
@@ -124,7 +133,8 @@ harness/d3/tools/        helper programs (decode checker, codec image generator,
 scripts/                 build, setup, campaign and demo scripts
 corpora/seed/            committed seed corpora (generated seeds are gen-*)
 results/                 raw results of every campaign and measurement
-docs/                    D2, D3 and D4 reports and the changelog
+docs/                    D2, D3 and D4 reports, D4 slides and video, the changelog
+                         (D4-m1-replay-notes.md: d4-branch working notes, merged into D4.md)
 ```
 
 ## Disclosure

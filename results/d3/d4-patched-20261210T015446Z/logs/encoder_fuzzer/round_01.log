@@ -1,0 +1,394 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1036524451
+INFO: Loaded 1 modules   (90188 inline 8-bit counters): 90188 [0x5960dad9d8b0, 0x5960dadb38fc), 
+INFO: Loaded 1 PC tables (90188 PCs): 90188 [0x5960dadb3900,0x5960daf13dc0), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 3 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2681380.dir
+#10934: cov: 416 ft: 419 corp: 3 exec/s: 5467 oom/timeout/crash: 0/0/0 time: 2s job: 1 dft_time: 0
+  NEW_FUNC: 0x5960da5239f8 in create_image(unsigned char const*, unsigned long, heif_image**) encoder_fuzzer.cc
+  NEW_FUNC: 0x5960da524188 in writer_write(heif_context*, void const*, unsigned long, void*) encoder_fuzzer.cc
+  NEW_FUNC: 0x5960da524550 in MemoryWriter::write(void const*, unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da524870 in std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release_last_use_cold() crtstuff.c
+  NEW_FUNC: 0x5960da526c18 in heif_image_get_plane (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4e9c18)
+  NEW_FUNC: 0x5960da527f00 in Error::~Error() crtstuff.c
+  NEW_FUNC: 0x5960da528f08 in heif_image_release (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4ebf08)
+  NEW_FUNC: 0x5960da529728 in heif_image_create (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4ec728)
+  NEW_FUNC: 0x5960da52a538 in heif_image_add_plane (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4ed538)
+  NEW_FUNC: 0x5960da52b620 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) crtstuff.c
+  NEW_FUNC: 0x5960da52bb68 in decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, std::shared_ptr<HeifPixelImage>, Error>::_M_reset()::'lambda'(auto&&), std::variant<std::shared_ptr<HeifPixelImage>, Error>&>(std::__detail::__variant::_Variant_storage<false, std::shared_ptr<HeifPixelImage>, Error>::_M_reset()::'lambda'(auto&&)&&, std::variant<std::shared_ptr<HeifPixelImage>, Error>&) crtstuff.c
+  NEW_FUNC: 0x5960da52c0d0 in unsigned char* HeifPixelImage::get_channel_memory<unsigned char>(heif_channel, unsigned long*) crtstuff.c
+  NEW_FUNC: 0x5960da52d708 in __gnu_cxx::__normal_iterator<heif_chroma*, std::vector<heif_chroma, std::allocator<heif_chroma>>> std::__find_if<__gnu_cxx::__normal_iterator<heif_chroma*, std::vector<heif_chroma, std::allocator<heif_chroma>>>, __gnu_cxx::__ops::_Iter_equals_val<heif_chroma const>>(__gnu_cxx::__normal_iterator<heif_chroma*, std::vector<heif_chroma, std::allocator<heif_chroma>>>, __gnu_cxx::__normal_iterator<heif_chroma*, std::vector<heif_chroma, std::allocator<heif_chroma>>>, __gnu_cxx::__ops::_Iter_equals_val<heif_chroma const>, std::random_access_iterator_tag) crtstuff.c
+  NEW_FUNC: 0x5960da52e560 in std::__shared_ptr<HeifPixelImage, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da52eb00 in std::_Sp_counted_ptr_inplace<HeifPixelImage, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da52eb70 in std::_Sp_counted_ptr_inplace<HeifPixelImage, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da52ece0 in std::__weak_count<(__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_count<(__gnu_cxx::_Lock_policy)2> const&) crtstuff.c
+  NEW_FUNC: 0x5960da52fda8 in heif_context_get_encoder (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4f2da8)
+  NEW_FUNC: 0x5960da530848 in heif_encoder_release (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4f3848)
+  NEW_FUNC: 0x5960da530a38 in heif_encoder_set_lossy_quality (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4f3a38)
+  NEW_FUNC: 0x5960da530c38 in heif_encoder_set_lossless (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4f3c38)
+  NEW_FUNC: 0x5960da536058 in heif_context_encode_image (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x4f9058)
+  NEW_FUNC: 0x5960da537320 in Result<std::shared_ptr<ImageItem>>::error_struct(ErrorBuffer*) const crtstuff.c
+  NEW_FUNC: 0x5960da53b2c8 in decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, std::shared_ptr<ImageItem>, Error>::_M_reset()::'lambda'(auto&&), std::variant<std::shared_ptr<ImageItem>, Error>&>(std::__detail::__variant::_Variant_storage<false, std::shared_ptr<ImageItem>, Error>::_M_reset()::'lambda'(auto&&)&&, std::variant<std::shared_ptr<ImageItem>, Error>&) crtstuff.c
+  NEW_FUNC: 0x5960da53def8 in heif_image_handle_release (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x500ef8)
+  NEW_FUNC: 0x5960da53df80 in heif_image_handle::~heif_image_handle() crtstuff.c
+  NEW_FUNC: 0x5960da5468e0 in void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_construct<char*>(char*, char*, std::forward_iterator_tag) crtstuff.c
+  NEW_FUNC: 0x5960da546bc0 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_assign(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da547058 in decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, unsigned int, Error>::_M_reset()::'lambda'(auto&&), std::variant<unsigned int, Error>&>(std::__detail::__variant::_Variant_storage<false, unsigned int, Error>::_M_reset()::'lambda'(auto&&)&&, std::variant<unsigned int, Error>&) crtstuff.c
+  NEW_FUNC: 0x5960da548bb0 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_replace(unsigned long, unsigned long, char const*, unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da5492f0 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da553bb8 in heif_context_write (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x516bb8)
+  NEW_FUNC: 0x5960da5550e0 in std::vector<unsigned char, std::allocator<unsigned char>>::vector(std::vector<unsigned char, std::allocator<unsigned char>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da556030 in ImageItem::ImageItem(HeifContext*) crtstuff.c
+  NEW_FUNC: 0x5960da556c20 in ImageItem::is_property_essential(std::shared_ptr<Box> const&) const crtstuff.c
+  NEW_FUNC: 0x5960da557ab0 in std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>::push_back(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da55ced8 in ImageItem::alloc_for_compression_format(HeifContext*, heif_compression_format) crtstuff.c
+  NEW_FUNC: 0x5960da55dd30 in ImageItem::encode_to_bitstream_and_boxes(std::shared_ptr<HeifPixelImage> const&, heif_encoder*, heif_encoding_options const&, heif_image_input_class) crtstuff.c
+  NEW_FUNC: 0x5960da5611f8 in ImageItem::add_color_profile(std::shared_ptr<HeifPixelImage> const&, heif_encoding_options const&, heif_image_input_class, heif_color_profile_nclx const*) crtstuff.c
+  NEW_FUNC: 0x5960da563520 in Box_pixi::add_channel_bits(unsigned short) crtstuff.c
+  NEW_FUNC: 0x5960da563710 in ImageDescription::ImageDescription(ImageDescription const&) crtstuff.c
+  NEW_FUNC: 0x5960da564a50 in ImageItem::encode_to_item(HeifContext*, std::shared_ptr<HeifPixelImage> const&, heif_encoder*, heif_encoding_options const&, heif_image_input_class) crtstuff.c
+  NEW_FUNC: 0x5960da568f70 in std::__shared_ptr<Box_infe, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x5960da58fe30 in ImageItem::~ImageItem() crtstuff.c
+  NEW_FUNC: 0x5960da591530 in ImageItem::get_item_error() const crtstuff.c
+  NEW_FUNC: 0x5960da591750 in ImageItem::process_before_write() crtstuff.c
+  NEW_FUNC: 0x5960da591e60 in ImageItem::get_encoder() const crtstuff.c
+  NEW_FUNC: 0x5960da5926e0 in void std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>::_M_realloc_append<std::shared_ptr<Box> const&>(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da593078 in decltype(auto) std::__do_visit<std::__detail::__variant::__variant_idx_cookie, std::__detail::__variant::_Move_ctor_base<false, Encoder::CodedImageData, Error>::_Move_ctor_base(std::__detail::__variant::_Move_ctor_base<false, Encoder::CodedImageData, Error>&&)::'lambda'(auto&&, auto), std::variant<Encoder::CodedImageData, Error>>(auto&&, std::variant<Encoder::CodedImageData, Error>&&) crtstuff.c
+  NEW_FUNC: 0x5960da593620 in void std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>::_M_range_insert<__gnu_cxx::__normal_iterator<std::shared_ptr<Box_colr>*, std::vector<std::shared_ptr<Box_colr>, std::allocator<std::shared_ptr<Box_colr>>>>>(__gnu_cxx::__normal_iterator<std::shared_ptr<Box>*, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>>, __gnu_cxx::__normal_iterator<std::shared_ptr<Box_colr>*, std::vector<std::shared_ptr<Box_colr>, std::allocator<std::shared_ptr<Box_colr>>>>, __gnu_cxx::__normal_iterator<std::shared_ptr<Box_colr>*, std::vector<std::shared_ptr<Box_colr>, std::allocator<std::shared_ptr<Box_colr>>>>, std::forward_iterator_tag) crtstuff.c
+  NEW_FUNC: 0x5960da595680 in void std::vector<unsigned char, std::allocator<unsigned char>>::_M_realloc_append<unsigned char>(unsigned char&&) crtstuff.c
+  NEW_FUNC: 0x5960da595b80 in std::vector<SensorBadPixelsMap, std::allocator<SensorBadPixelsMap>>::~vector() crtstuff.c
+  NEW_FUNC: 0x5960da596290 in std::_Vector_base<ComponentDescription, std::allocator<ComponentDescription>>::_M_create_storage(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da596458 in ComponentDescription* std::__do_uninit_copy<__gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>, ComponentDescription*>(__gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>, __gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>, ComponentDescription*) crtstuff.c
+  NEW_FUNC: 0x5960da596748 in void std::_Destroy_aux<false>::__destroy<ComponentDescription*>(ComponentDescription*, ComponentDescription*) crtstuff.c
+  NEW_FUNC: 0x5960da596f70 in std::_Vector_base<PolarizationPattern, std::allocator<PolarizationPattern>>::_M_create_storage(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da597138 in PolarizationPattern* std::__do_uninit_copy<__gnu_cxx::__normal_iterator<PolarizationPattern const*, std::vector<PolarizationPattern, std::allocator<PolarizationPattern>>>, PolarizationPattern*>(__gnu_cxx::__normal_iterator<PolarizationPattern const*, std::vector<PolarizationPattern, std::allocator<PolarizationPattern>>>, __gnu_cxx::__normal_iterator<PolarizationPattern const*, std::vector<PolarizationPattern, std::allocator<PolarizationPattern>>>, PolarizationPattern*) crtstuff.c
+  NEW_FUNC: 0x5960da597cf8 in void std::_Destroy_aux<false>::__destroy<PolarizationPattern*>(PolarizationPattern*, PolarizationPattern*) crtstuff.c
+  NEW_FUNC: 0x5960da5981a0 in std::_Vector_base<SensorBadPixelsMap, std::allocator<SensorBadPixelsMap>>::_M_create_storage(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da598368 in SensorBadPixelsMap* std::__do_uninit_copy<__gnu_cxx::__normal_iterator<SensorBadPixelsMap const*, std::vector<SensorBadPixelsMap, std::allocator<SensorBadPixelsMap>>>, SensorBadPixelsMap*>(__gnu_cxx::__normal_iterator<SensorBadPixelsMap const*, std::vector<SensorBadPixelsMap, std::allocator<SensorBadPixelsMap>>>, __gnu_cxx::__normal_iterator<SensorBadPixelsMap const*, std::vector<SensorBadPixelsMap, std::allocator<SensorBadPixelsMap>>>, SensorBadPixelsMap*) crtstuff.c
+  NEW_FUNC: 0x5960da599040 in std::_Vector_base<SensorNonUniformityCorrection, std::allocator<SensorNonUniformityCorrection>>::_M_create_storage(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da599208 in SensorNonUniformityCorrection* std::__do_uninit_copy<__gnu_cxx::__normal_iterator<SensorNonUniformityCorrection const*, std::vector<SensorNonUniformityCorrection, std::allocator<SensorNonUniformityCorrection>>>, SensorNonUniformityCorrection*>(__gnu_cxx::__normal_iterator<SensorNonUniformityCorrection const*, std::vector<SensorNonUniformityCorrection, std::allocator<SensorNonUniformityCorrection>>>, __gnu_cxx::__normal_iterator<SensorNonUniformityCorrection const*, std::vector<SensorNonUniformityCorrection, std::allocator<SensorNonUniformityCorrection>>>, SensorNonUniformityCorrection*) crtstuff.c
+  NEW_FUNC: 0x5960da599820 in std::vector<ComponentDescription, std::allocator<ComponentDescription>>::operator=(std::vector<ComponentDescription, std::allocator<ComponentDescription>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da599dc0 in std::vector<PolarizationPattern, std::allocator<PolarizationPattern>>::operator=(std::vector<PolarizationPattern, std::allocator<PolarizationPattern>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da59a370 in std::vector<SensorBadPixelsMap, std::allocator<SensorBadPixelsMap>>::operator=(std::vector<SensorBadPixelsMap, std::allocator<SensorBadPixelsMap>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da59aaf0 in std::vector<SensorNonUniformityCorrection, std::allocator<SensorNonUniformityCorrection>>::operator=(std::vector<SensorNonUniformityCorrection, std::allocator<SensorNonUniformityCorrection>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da59b270 in ComponentDescription* std::vector<ComponentDescription, std::allocator<ComponentDescription>>::_M_allocate_and_copy<__gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>>(unsigned long, __gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>, __gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>) crtstuff.c
+  NEW_FUNC: 0x5960da59bbf0 in std::_Optional_payload_base<BayerPattern>::_M_copy_assign(std::_Optional_payload_base<BayerPattern> const&) crtstuff.c
+  NEW_FUNC: 0x5960da59cea8 in void std::_Destroy_aux<false>::__destroy<__gnu_cxx::__normal_iterator<PolarizationPattern*, std::vector<PolarizationPattern, std::allocator<PolarizationPattern>>>>(__gnu_cxx::__normal_iterator<PolarizationPattern*, std::vector<PolarizationPattern, std::allocator<PolarizationPattern>>>, __gnu_cxx::__normal_iterator<PolarizationPattern*, std::vector<PolarizationPattern, std::allocator<PolarizationPattern>>>) crtstuff.c
+  NEW_FUNC: 0x5960da59d138 in PolarizationPattern* std::__copy_move<false, false, std::random_access_iterator_tag>::__copy_m<PolarizationPattern const*, PolarizationPattern*>(PolarizationPattern const*, PolarizationPattern const*, PolarizationPattern*) crtstuff.c
+  NEW_FUNC: 0x5960da59e7e8 in SensorBadPixelsMap* std::__copy_move<false, false, std::random_access_iterator_tag>::__copy_m<SensorBadPixelsMap const*, SensorBadPixelsMap*>(SensorBadPixelsMap const*, SensorBadPixelsMap const*, SensorBadPixelsMap*) crtstuff.c
+  NEW_FUNC: 0x5960da59fe68 in SensorNonUniformityCorrection* std::__copy_move<false, false, std::random_access_iterator_tag>::__copy_m<SensorNonUniformityCorrection const*, SensorNonUniformityCorrection*>(SensorNonUniformityCorrection const*, SensorNonUniformityCorrection const*, SensorNonUniformityCorrection*) crtstuff.c
+  NEW_FUNC: 0x5960da5a04a0 in void std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>::_M_range_insert<__gnu_cxx::__normal_iterator<std::shared_ptr<Box>*, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>>>(__gnu_cxx::__normal_iterator<std::shared_ptr<Box>*, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>>, __gnu_cxx::__normal_iterator<std::shared_ptr<Box>*, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>>, __gnu_cxx::__normal_iterator<std::shared_ptr<Box>*, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>>, std::forward_iterator_tag) crtstuff.c
+  NEW_FUNC: 0x5960da5a14c8 in void std::_Destroy_aux<false>::__destroy<std::shared_ptr<Box_colr>*>(std::shared_ptr<Box_colr>*, std::shared_ptr<Box_colr>*) crtstuff.c
+  NEW_FUNC: 0x5960da5a1918 in decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, Encoder::CodedImageData, Error>::_M_reset()::'lambda'(auto&&), std::variant<Encoder::CodedImageData, Error>&>(std::__detail::__variant::_Variant_storage<false, Encoder::CodedImageData, Error>::_M_reset()::'lambda'(auto&&)&&, std::variant<Encoder::CodedImageData, Error>&) crtstuff.c
+  NEW_FUNC: 0x5960da5a1b88 in void std::destroy_at<Encoder::CodedImageData>(Encoder::CodedImageData*) crtstuff.c
+  NEW_FUNC: 0x5960da5a1da8 in decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, std::shared_ptr<Box_infe>, Error>::_M_reset()::'lambda'(auto&&), std::variant<std::shared_ptr<Box_infe>, Error>&>(std::__detail::__variant::_Variant_storage<false, std::shared_ptr<Box_infe>, Error>::_M_reset()::'lambda'(auto&&)&&, std::variant<std::shared_ptr<Box_infe>, Error>&) crtstuff.c
+  NEW_FUNC: 0x5960da5a2880 in ComponentDescription& std::vector<ComponentDescription, std::allocator<ComponentDescription>>::emplace_back<ComponentDescription>(ComponentDescription&&) crtstuff.c
+  NEW_FUNC: 0x5960da5a2c30 in void std::vector<ComponentDescription, std::allocator<ComponentDescription>>::_M_realloc_append<ComponentDescription>(ComponentDescription&&) crtstuff.c
+  NEW_FUNC: 0x5960da5a3318 in ComponentDescription* std::__relocate_a_1<ComponentDescription*, ComponentDescription*, std::allocator<ComponentDescription>>(ComponentDescription*, ComponentDescription*, ComponentDescription*, std::allocator<ComponentDescription>&) crtstuff.c
+  NEW_FUNC: 0x5960da5a8e38 in void std::_Destroy_aux<false>::__destroy<std::shared_ptr<ImageItem const>*>(std::shared_ptr<ImageItem const>*, std::shared_ptr<ImageItem const>*) crtstuff.c
+  NEW_FUNC: 0x5960da5a9e18 in void std::_Destroy_aux<false>::__destroy<Error*>(Error*, Error*) crtstuff.c
+  NEW_FUNC: 0x5960da5a9ff8 in void std::_Destroy_aux<false>::__destroy<std::shared_ptr<ImageMetadata>*>(std::shared_ptr<ImageMetadata>*, std::shared_ptr<ImageMetadata>*) crtstuff.c
+  NEW_FUNC: 0x5960da5aa440 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::operator=(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>&&) crtstuff.c
+  NEW_FUNC: 0x5960da5ae370 in std::_Sp_counted_ptr_inplace<ImageItem_uncompressed, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da5ae3e0 in std::_Sp_counted_ptr_inplace<ImageItem_uncompressed, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da5af960 in std::_Sp_counted_ptr_inplace<ImageItem_mask, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da5af9d0 in std::_Sp_counted_ptr_inplace<ImageItem_mask, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da5b0350 in std::_Sp_counted_ptr_inplace<Box_ispe, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_Sp_counted_ptr_inplace<>(std::allocator<void>) crtstuff.c
+  NEW_FUNC: 0x5960da5b07d0 in std::_Sp_counted_ptr_inplace<Box_ispe, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da5b0840 in std::_Sp_counted_ptr_inplace<Box_ispe, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da5b0f70 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_pixi, std::allocator<void>>(Box_pixi*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da5b1580 in std::_Sp_counted_ptr_inplace<Box_pixi, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da5b15f0 in std::_Sp_counted_ptr_inplace<Box_pixi, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da5b29a0 in std::__shared_ptr<HeifPixelImage, (__gnu_cxx::_Lock_policy)2>::operator=(std::__shared_ptr<HeifPixelImage, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x5960da5ce8c0 in HeifContext::insert_image_item(unsigned int, std::shared_ptr<ImageItem> const&) crtstuff.c
+  NEW_FUNC: 0x5960da5d7b58 in decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, std::vector<unsigned char, std::allocator<unsigned char>>, Error>::_M_reset()::'lambda'(auto&&), std::variant<std::vector<unsigned char, std::allocator<unsigned char>>, Error>&>(std::__detail::__variant::_Variant_storage<false, std::vector<unsigned char, std::allocator<unsigned char>>, Error>::_M_reset()::'lambda'(auto&&)&&, std::variant<std::vector<unsigned char, std::allocator<unsigned char>>, Error>&) crtstuff.c
+  NEW_FUNC: 0x5960da5d9cc0 in std::enable_if<is_constructible<std::pair<unsigned int const, std::shared_ptr<ImageItem>>, std::pair<unsigned int, std::shared_ptr<ImageItem>>>::value, std::pair<std::_Rb_tree_iterator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>, bool>>::type std::map<unsigned int, std::shared_ptr<ImageItem>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>>::insert<std::pair<unsigned int, std::shared_ptr<ImageItem>>>(std::pair<unsigned int, std::shared_ptr<ImageItem>>&&) crtstuff.c
+  NEW_FUNC: 0x5960da5da2e0 in std::_Rb_tree_iterator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>> std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<ImageItem>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>>::_M_emplace_hint_unique<std::pair<unsigned int, std::shared_ptr<ImageItem>>>(std::_Rb_tree_const_iterator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>, std::pair<unsigned int, std::shared_ptr<ImageItem>>&&) crtstuff.c
+  NEW_FUNC: 0x5960da5da500 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<ImageItem>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>>::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>, unsigned int const&) crtstuff.c
+  NEW_FUNC: 0x5960da5daad0 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<ImageItem>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>>::_M_get_insert_unique_pos(unsigned int const&) crtstuff.c
+  NEW_FUNC: 0x5960da5dae20 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<ImageItem>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>>::_M_insert_node(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>*) crtstuff.c
+  NEW_FUNC: 0x5960da5db090 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<ImageItem>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>>::_M_destroy_node(std::_Rb_tree_node<std::pair<unsigned int const, std::shared_ptr<ImageItem>>>*) crtstuff.c
+  NEW_FUNC: 0x5960da5dbfe0 in unsigned int& std::vector<unsigned int, std::allocator<unsigned int>>::emplace_back<unsigned int>(unsigned int&&) crtstuff.c
+  NEW_FUNC: 0x5960da5dc200 in void std::vector<unsigned int, std::allocator<unsigned int>>::_M_realloc_append<unsigned int>(unsigned int&&) crtstuff.c
+  NEW_FUNC: 0x5960da5fa870 in void std::vector<unsigned int, std::allocator<unsigned int>>::_M_realloc_append<unsigned int const&>(unsigned int const&) crtstuff.c
+  NEW_FUNC: 0x5960da6ac2a0 in Box_cmpd::set_components(std::vector<unsigned short, std::allocator<unsigned short>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da6af800 in Box_cmpd::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da6b3790 in Box_uncC::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da6ce390 in Box_cmpd::~Box_cmpd() crtstuff.c
+  NEW_FUNC: 0x5960da6ce6c0 in Box::derive_box_version() crtstuff.c
+  NEW_FUNC: 0x5960da6ce6f0 in Box_cmpd::is_essential() const crtstuff.c
+  NEW_FUNC: 0x5960da6ce700 in Box::is_transformative_property() const crtstuff.c
+  NEW_FUNC: 0x5960da6ce710 in Box_uncC::~Box_uncC() crtstuff.c
+  NEW_FUNC: 0x5960da6ceb70 in Box_uncC::derive_box_version() crtstuff.c
+  NEW_FUNC: 0x5960da6ceca0 in Box_uncC::is_essential() const crtstuff.c
+  NEW_FUNC: 0x5960da6cecf0 in FullBox::derive_box_version() crtstuff.c
+  NEW_FUNC: 0x5960da6ced30 in Box::is_essential() const crtstuff.c
+  NEW_FUNC: 0x5960da6d04a8 in void std::_Destroy_aux<false>::__destroy<Box_cmpd::Component*>(Box_cmpd::Component*, Box_cmpd::Component*) crtstuff.c
+  NEW_FUNC: 0x5960da6d0680 in Box_cmpd::Component& std::vector<Box_cmpd::Component, std::allocator<Box_cmpd::Component>>::emplace_back<Box_cmpd::Component>(Box_cmpd::Component&&) crtstuff.c
+  NEW_FUNC: 0x5960da6d0a80 in void std::vector<Box_cmpd::Component, std::allocator<Box_cmpd::Component>>::_M_realloc_append<Box_cmpd::Component>(Box_cmpd::Component&&) crtstuff.c
+  NEW_FUNC: 0x5960da6d11f8 in Box_cmpd::Component* std::__relocate_a_1<Box_cmpd::Component*, Box_cmpd::Component*, std::allocator<Box_cmpd::Component>>(Box_cmpd::Component*, Box_cmpd::Component*, Box_cmpd::Component*, std::allocator<Box_cmpd::Component>&) crtstuff.c
+  NEW_FUNC: 0x5960da6d1df0 in void std::vector<Box_uncC::Component, std::allocator<Box_uncC::Component>>::_M_realloc_append<Box_uncC::Component const&>(Box_uncC::Component const&) crtstuff.c
+  NEW_FUNC: 0x5960da6da2e0 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_cmpd, std::allocator<void>>(Box_cmpd*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da6da870 in std::_Sp_counted_ptr_inplace<Box_cmpd, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da6da8e0 in std::_Sp_counted_ptr_inplace<Box_cmpd, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da6db0b0 in ImageItem_uncompressed::populate_component_descriptions() crtstuff.c
+  NEW_FUNC: 0x5960da6dedb0 in ImageItem_uncompressed::ImageItem_uncompressed(HeifContext*) crtstuff.c
+  NEW_FUNC: 0x5960da6dfd50 in ImageItem_uncompressed::encode(std::shared_ptr<HeifPixelImage> const&, heif_encoder*, heif_encoding_options const&, heif_image_input_class) crtstuff.c
+  NEW_FUNC: 0x5960da6e9e40 in Error::Error(Error const&) crtstuff.c
+  NEW_FUNC: 0x5960da6ec760 in ImageItem_uncompressed::get_encoder() const crtstuff.c
+  NEW_FUNC: 0x5960da6eebb0 in ImageItem_uncompressed::get_compatible_brand() const crtstuff.c
+  NEW_FUNC: 0x5960da6eebc0 in ImageItem_uncompressed::~ImageItem_uncompressed() crtstuff.c
+  NEW_FUNC: 0x5960da6ef350 in ImageItem_uncompressed::get_infe_type() const crtstuff.c
+  NEW_FUNC: 0x5960da6ef410 in ImageItem_uncompressed::is_ispe_essential() const crtstuff.c
+  NEW_FUNC: 0x5960da6ef998 in decltype(auto) std::__do_visit<void, std::__detail::__variant::_Variant_storage<false, std::unique_ptr<unc_encoder const, std::default_delete<unc_encoder const>>, Error>::_M_reset()::'lambda'(auto&&), std::variant<std::unique_ptr<unc_encoder const, std::default_delete<unc_encoder const>>, Error>&>(std::__detail::__variant::_Variant_storage<false, std::unique_ptr<unc_encoder const, std::default_delete<unc_encoder const>>, Error>::_M_reset()::'lambda'(auto&&)&&, std::variant<std::unique_ptr<unc_encoder const, std::default_delete<unc_encoder const>>, Error>&) crtstuff.c
+  NEW_FUNC: 0x5960da6efd00 in std::_Sp_counted_ptr_inplace<Encoder_uncompressed, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da6efd70 in std::_Sp_counted_ptr_inplace<Encoder_uncompressed, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da6fc830 in std::vector<unsigned int, std::allocator<unsigned int>>::reserve(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da6fd490 in std::map<unsigned int, unsigned int, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>>::operator[](unsigned int const&) crtstuff.c
+  NEW_FUNC: 0x5960da70c9b0 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>>::_M_erase(std::_Rb_tree_node<std::pair<unsigned int const, unsigned int>>*) (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x6cf9b0)
+  NEW_FUNC: 0x5960da70e7d0 in std::_Rb_tree_iterator<std::pair<unsigned int const, unsigned int>> std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>>::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<unsigned int const&>, std::tuple<>>(std::_Rb_tree_const_iterator<std::pair<unsigned int const, unsigned int>>, std::piecewise_construct_t const&, std::tuple<unsigned int const&>&&, std::tuple<>&&) (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x6d17d0)
+  NEW_FUNC: 0x5960da70e9c0 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>>::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<unsigned int const, unsigned int>>, unsigned int const&) (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x6d19c0)
+  NEW_FUNC: 0x5960da70efa0 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>>::_M_get_insert_unique_pos(unsigned int const&) (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x6d1fa0)
+  NEW_FUNC: 0x5960da70f2f0 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, unsigned int>, std::_Select1st<std::pair<unsigned int const, unsigned int>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, unsigned int>>>::_M_insert_node(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node<std::pair<unsigned int const, unsigned int>>*) (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x6d22f0)
+  NEW_FUNC: 0x5960da71e2d0 in Encoder_uncompressed::~Encoder_uncompressed() crtstuff.c
+  NEW_FUNC: 0x5960da71e4c0 in Encoder::get_forced_output_nclx() const crtstuff.c
+  NEW_FUNC: 0x5960da71f250 in std::_Vector_base<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>::_M_create_storage(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da71f418 in std::shared_ptr<Box>* std::__do_uninit_copy<__gnu_cxx::__normal_iterator<std::shared_ptr<Box> const*, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>>, std::shared_ptr<Box>*>(__gnu_cxx::__normal_iterator<std::shared_ptr<Box> const*, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>>, __gnu_cxx::__normal_iterator<std::shared_ptr<Box> const*, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>>, std::shared_ptr<Box>*) crtstuff.c
+  NEW_FUNC: 0x5960da744c68 in heif_channel_to_component_type(heif_channel) crtstuff.c
+  NEW_FUNC: 0x5960da744d28 in to_unc_component_format(heif_component_datatype) crtstuff.c
+  NEW_FUNC: 0x5960da744da0 in unc_encoder::unc_encoder(std::shared_ptr<HeifPixelImage const> const&) crtstuff.c
+  NEW_FUNC: 0x5960da74b1a8 in unc_encoder_factory::get_unc_encoder(std::shared_ptr<HeifPixelImage const> const&, heif_encoding_options const&) crtstuff.c
+  NEW_FUNC: 0x5960da74c528 in unc_encoder::check_component_sizes(std::shared_ptr<HeifPixelImage const> const&) crtstuff.c
+  NEW_FUNC: 0x5960da74d6a0 in unc_encoder::check_image_compatibility(std::shared_ptr<HeifPixelImage const> const&) const crtstuff.c
+  NEW_FUNC: 0x5960da74e3b0 in unc_encoder::encode_tile(std::shared_ptr<HeifPixelImage const> const&) const crtstuff.c
+  NEW_FUNC: 0x5960da74e940 in unc_encoder::encode(std::shared_ptr<HeifPixelImage const> const&, heif_encoding_options const&) const crtstuff.c
+  NEW_FUNC: 0x5960da753660 in unc_encoder::~unc_encoder() crtstuff.c
+  NEW_FUNC: 0x5960da754690 in unc_encoder::prototype_component& std::vector<unc_encoder::prototype_component, std::allocator<unc_encoder::prototype_component>>::emplace_back<unc_encoder::prototype_component>(unc_encoder::prototype_component&&) crtstuff.c
+  NEW_FUNC: 0x5960da754870 in void std::vector<unc_encoder::prototype_component, std::allocator<unc_encoder::prototype_component>>::_M_realloc_append<unc_encoder::prototype_component>(unc_encoder::prototype_component&&) crtstuff.c
+  NEW_FUNC: 0x5960da754f70 in std::_Vector_base<unsigned short, std::allocator<unsigned short>>::_M_create_storage(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da755128 in unsigned short* std::__uninitialized_default_n_1<true>::__uninit_default_n<unsigned short*, unsigned long>(unsigned short*, unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da7588f8 in void std::_Destroy_aux<false>::__destroy<std::shared_ptr<Box_snuc>*>(std::shared_ptr<Box_snuc>*, std::shared_ptr<Box_snuc>*) crtstuff.c
+  NEW_FUNC: 0x5960da758d48 in void std::_Destroy_aux<false>::__destroy<std::shared_ptr<Box_sbpm>*>(std::shared_ptr<Box_sbpm>*, std::shared_ptr<Box_sbpm>*) crtstuff.c
+  NEW_FUNC: 0x5960da759198 in void std::_Destroy_aux<false>::__destroy<std::shared_ptr<Box_splz>*>(std::shared_ptr<Box_splz>*, std::shared_ptr<Box_splz>*) crtstuff.c
+  NEW_FUNC: 0x5960da7596b0 in std::_Sp_counted_ptr_inplace<Box_uncC, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da759720 in std::_Sp_counted_ptr_inplace<Box_uncC, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da759890 in Box_uncC::Box_uncC() crtstuff.c
+  NEW_FUNC: 0x5960da75c070 in unc_encoder_factory_rgb_pixel_interleave::can_encode(std::shared_ptr<HeifPixelImage const> const&, heif_encoding_options const&) const crtstuff.c
+  NEW_FUNC: 0x5960da75de50 in unc_encoder_factory_rgb_bytealign_pixel_interleave::can_encode(std::shared_ptr<HeifPixelImage const> const&, heif_encoding_options const&) const crtstuff.c
+  NEW_FUNC: 0x5960da7601f0 in unc_encoder_factory_component_interleave::can_encode(std::shared_ptr<HeifPixelImage const> const&, heif_encoding_options const&) const crtstuff.c
+  NEW_FUNC: 0x5960da760a80 in unc_encoder_factory_component_interleave::create(std::shared_ptr<HeifPixelImage const> const&, heif_encoding_options const&) const crtstuff.c
+  NEW_FUNC: 0x5960da760b60 in unc_encoder_component_interleave::unc_encoder_component_interleave(std::shared_ptr<HeifPixelImage const> const&, heif_encoding_options const&) crtstuff.c
+  NEW_FUNC: 0x5960da761ce0 in unc_encoder_component_interleave::compute_tile_data_size_bytes(unsigned int, unsigned int) const crtstuff.c
+  NEW_FUNC: 0x5960da762230 in unc_encoder_component_interleave::encode_tile_impl(std::shared_ptr<HeifPixelImage const> const&) const crtstuff.c
+  NEW_FUNC: 0x5960da763810 in unc_encoder_component_interleave::~unc_encoder_component_interleave() crtstuff.c
+  NEW_FUNC: 0x5960da763940 in unc_encoder_component_interleave::channel_component& std::vector<unc_encoder_component_interleave::channel_component, std::allocator<unc_encoder_component_interleave::channel_component>>::emplace_back<unc_encoder_component_interleave::channel_component>(unc_encoder_component_interleave::channel_component&&) crtstuff.c
+  NEW_FUNC: 0x5960da763b20 in void std::vector<unc_encoder_component_interleave::channel_component, std::allocator<unc_encoder_component_interleave::channel_component>>::_M_realloc_append<unc_encoder_component_interleave::channel_component>(unc_encoder_component_interleave::channel_component&&) crtstuff.c
+  NEW_FUNC: 0x5960da764140 in unc_encoder_factory_rgb_block_pixel_interleave::can_encode(std::shared_ptr<HeifPixelImage const> const&, heif_encoding_options const&) const crtstuff.c
+  NEW_FUNC: 0x5960da76bb90 in StreamWriter::write32(unsigned int) crtstuff.c
+  NEW_FUNC: 0x5960da7719d0 in StreamWriter::write8(unsigned char) crtstuff.c
+  NEW_FUNC: 0x5960da771d10 in StreamWriter::write16(unsigned short) crtstuff.c
+  NEW_FUNC: 0x5960da772f70 in StreamWriter::write(int, unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da773070 in StreamWriter::write(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, bool) crtstuff.c
+  NEW_FUNC: 0x5960da773d10 in StreamWriter::write(std::vector<unsigned char, std::allocator<unsigned char>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da774300 in StreamWriter::skip(int) crtstuff.c
+  NEW_FUNC: 0x5960da779930 in BoxHeader::BoxHeader() crtstuff.c
+  NEW_FUNC: 0x5960da77c6e0 in Box::reserve_box_header_space(StreamWriter&, bool) const crtstuff.c
+  NEW_FUNC: 0x5960da77c850 in FullBox::reserve_box_header_space(StreamWriter&, bool) const crtstuff.c
+  NEW_FUNC: 0x5960da77c9d0 in FullBox::write_header(StreamWriter&, unsigned long, bool) const crtstuff.c
+  NEW_FUNC: 0x5960da77cff0 in Box::write_header(StreamWriter&, unsigned long, bool) const crtstuff.c
+  NEW_FUNC: 0x5960da77d520 in Box::prepend_header(StreamWriter&, unsigned long, bool) const crtstuff.c
+  NEW_FUNC: 0x5960da784eb0 in std::__shared_ptr<Box_pitm, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x5960da7857a0 in std::__shared_ptr<Box_iinf, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x5960da785df0 in std::__shared_ptr<Box_iprp, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x5960da79a370 in Box::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da79a790 in Box::write_children(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da79ad80 in Box::operator==(Box const&) const crtstuff.c
+  NEW_FUNC: 0x5960da79e9d0 in Box::derive_box_version_recursive() crtstuff.c
+  NEW_FUNC: 0x5960da7a28c0 in Box_ftyp::add_compatible_brand(unsigned int) crtstuff.c
+  NEW_FUNC: 0x5960da7a2a90 in Box_ftyp::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7a5780 in Box_hdlr::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7a6750 in Box_pitm::derive_box_version() crtstuff.c
+  NEW_FUNC: 0x5960da7a67f0 in Box_pitm::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7a8a50 in std::vector<Box_iloc::Item, std::allocator<Box_iloc::Item>>::push_back(Box_iloc::Item const&) crtstuff.c
+  NEW_FUNC: 0x5960da7a8cf0 in Box_iloc::Box_iloc() crtstuff.c
+  NEW_FUNC: 0x5960da7a91c0 in std::vector<Box_iloc::Item, std::allocator<Box_iloc::Item>>::~vector() crtstuff.c
+  NEW_FUNC: 0x5960da7a93d0 in Box_iloc::~Box_iloc() crtstuff.c
+  NEW_FUNC: 0x5960da7ae900 in Box_iloc::append_data(unsigned int, std::vector<unsigned char, std::allocator<unsigned char>> const&, unsigned char) crtstuff.c
+  NEW_FUNC: 0x5960da7b0460 in Box_iloc::derive_box_version() crtstuff.c
+  NEW_FUNC: 0x5960da7b0d10 in Box_iloc::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7b1e30 in Box_iloc::patch_iloc_header(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7b27b0 in Box_iloc::write_mdat_after_iloc(StreamWriter&) crtstuff.c
+  NEW_FUNC: 0x5960da7b4850 in Box_infe::derive_box_version() crtstuff.c
+  NEW_FUNC: 0x5960da7b4a10 in Box_infe::set_hidden_item(bool) crtstuff.c
+  NEW_FUNC: 0x5960da7b4ac0 in Box_infe::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7b7220 in Box_iinf::derive_box_version() crtstuff.c
+  NEW_FUNC: 0x5960da7b72d0 in Box_iinf::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7b7d60 in Box_ipco::find_or_append_child_box(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da7b97d0 in Box_pixi::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7c1960 in Box_ipco::get_properties_for_item_ID(unsigned int, std::shared_ptr<Box_ipma> const&, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>&) const crtstuff.c
+  NEW_FUNC: 0x5960da7c4180 in Box_ispe::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7c46e0 in Box_ispe::operator==(Box const&) const crtstuff.c
+  NEW_FUNC: 0x5960da7c5850 in Box_ipma::add_property_for_item_ID(unsigned int, Box_ipma::PropertyAssociation) crtstuff.c
+  NEW_FUNC: 0x5960da7c6140 in Box_ipma::get_property_id_for_item_ID(unsigned int, unsigned short) const crtstuff.c
+  NEW_FUNC: 0x5960da7c7120 in Box_ipma::derive_box_version() crtstuff.c
+  NEW_FUNC: 0x5960da7c74d0 in Box_ipma::write(StreamWriter&) const crtstuff.c
+  NEW_FUNC: 0x5960da7c8100 in Box_ipma::sort_properties(std::shared_ptr<Box_ipco> const&) crtstuff.c
+  NEW_FUNC: 0x5960da7f36f0 in Box_hdlr::~Box_hdlr() crtstuff.c
+  NEW_FUNC: 0x5960da7f39e0 in Box_infe::~Box_infe() crtstuff.c
+  NEW_FUNC: 0x5960da7f3f40 in Box_ipma::~Box_ipma() crtstuff.c
+  NEW_FUNC: 0x5960da7f5700 in Box_pixi::~Box_pixi() crtstuff.c
+  NEW_FUNC: 0x5960da7f70e8 in __gnu_cxx::__normal_iterator<unsigned int const*, std::vector<unsigned int, std::allocator<unsigned int>>> std::__find_if<__gnu_cxx::__normal_iterator<unsigned int const*, std::vector<unsigned int, std::allocator<unsigned int>>>, __gnu_cxx::__ops::_Iter_equals_val<unsigned int const>>(__gnu_cxx::__normal_iterator<unsigned int const*, std::vector<unsigned int, std::allocator<unsigned int>>>, __gnu_cxx::__normal_iterator<unsigned int const*, std::vector<unsigned int, std::allocator<unsigned int>>>, __gnu_cxx::__ops::_Iter_equals_val<unsigned int const>, std::random_access_iterator_tag) crtstuff.c
+  NEW_FUNC: 0x5960da7f7fa8 in std::vector<Box_iloc::Extent, std::allocator<Box_iloc::Extent>>::_S_relocate(Box_iloc::Extent*, Box_iloc::Extent*, Box_iloc::Extent*, std::allocator<Box_iloc::Extent>&) crtstuff.c
+  NEW_FUNC: 0x5960da7f82f0 in void std::vector<Box_iloc::Item, std::allocator<Box_iloc::Item>>::_M_realloc_append<Box_iloc::Item const&>(Box_iloc::Item const&) crtstuff.c
+  NEW_FUNC: 0x5960da7f8ae0 in std::_Vector_base<Box_iloc::Extent, std::allocator<Box_iloc::Extent>>::_M_create_storage(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da7f8ca8 in Box_iloc::Extent* std::__do_uninit_copy<__gnu_cxx::__normal_iterator<Box_iloc::Extent const*, std::vector<Box_iloc::Extent, std::allocator<Box_iloc::Extent>>>, Box_iloc::Extent*>(__gnu_cxx::__normal_iterator<Box_iloc::Extent const*, std::vector<Box_iloc::Extent, std::allocator<Box_iloc::Extent>>>, __gnu_cxx::__normal_iterator<Box_iloc::Extent const*, std::vector<Box_iloc::Extent, std::allocator<Box_iloc::Extent>>>, Box_iloc::Extent*) crtstuff.c
+  NEW_FUNC: 0x5960da7f9118 in Box_iloc::Item* std::__relocate_a<Box_iloc::Item*, Box_iloc::Item*, std::allocator<Box_iloc::Item>>(Box_iloc::Item*, Box_iloc::Item*, Box_iloc::Item*, std::allocator<Box_iloc::Item>&) crtstuff.c
+  NEW_FUNC: 0x5960da7f93c0 in std::vector<Box_iloc::Extent, std::allocator<Box_iloc::Extent>>::~vector() crtstuff.c
+  NEW_FUNC: 0x5960da7fa480 in Box_iloc::Extent& std::vector<Box_iloc::Extent, std::allocator<Box_iloc::Extent>>::emplace_back<Box_iloc::Extent>(Box_iloc::Extent&&) crtstuff.c
+  NEW_FUNC: 0x5960da7fa700 in void std::vector<Box_iloc::Extent, std::allocator<Box_iloc::Extent>>::_M_realloc_append<Box_iloc::Extent>(Box_iloc::Extent&&) crtstuff.c
+  NEW_FUNC: 0x5960da7facf0 in void std::vector<Box_ipma::PropertyAssociation, std::allocator<Box_ipma::PropertyAssociation>>::_M_realloc_append<Box_ipma::PropertyAssociation const&>(Box_ipma::PropertyAssociation const&) crtstuff.c
+  NEW_FUNC: 0x5960da7fb350 in void std::vector<Box_ipma::Entry, std::allocator<Box_ipma::Entry>>::_M_realloc_append<Box_ipma::Entry const&>(Box_ipma::Entry const&) crtstuff.c
+  NEW_FUNC: 0x5960da7fb940 in std::vector<Box_ipma::PropertyAssociation, std::allocator<Box_ipma::PropertyAssociation>>::vector(std::vector<Box_ipma::PropertyAssociation, std::allocator<Box_ipma::PropertyAssociation>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da7fbc60 in std::_Vector_base<Box_ipma::PropertyAssociation, std::allocator<Box_ipma::PropertyAssociation>>::_M_create_storage(unsigned long) crtstuff.c
+  NEW_FUNC: 0x5960da7fbe28 in std::vector<Box_ipma::Entry, std::allocator<Box_ipma::Entry>>::_S_relocate(Box_ipma::Entry*, Box_ipma::Entry*, Box_ipma::Entry*, std::allocator<Box_ipma::Entry>&) crtstuff.c
+  NEW_FUNC: 0x5960da800970 in std::vector<Box_ipma::Entry, std::allocator<Box_ipma::Entry>>::~vector() crtstuff.c
+  NEW_FUNC: 0x5960da801030 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_meta, std::allocator<void>>(Box_meta*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da8014c0 in std::_Sp_counted_ptr_inplace<Box_meta, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da801530 in std::_Sp_counted_ptr_inplace<Box_meta, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da802fe0 in std::_Sp_counted_ptr_inplace<Box_hdlr, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da803050 in std::_Sp_counted_ptr_inplace<Box_hdlr, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da8031c0 in Box_hdlr::Box_hdlr() crtstuff.c
+  NEW_FUNC: 0x5960da803b10 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_pitm, std::allocator<void>>(Box_pitm*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da803fd0 in std::_Sp_counted_ptr_inplace<Box_pitm, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da804040 in std::_Sp_counted_ptr_inplace<Box_pitm, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da804b20 in std::_Sp_counted_ptr_inplace<Box_iloc, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da804b90 in std::_Sp_counted_ptr_inplace<Box_iloc, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da805100 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_iinf, std::allocator<void>>(Box_iinf*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da805590 in std::_Sp_counted_ptr_inplace<Box_iinf, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da805600 in std::_Sp_counted_ptr_inplace<Box_iinf, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da805c40 in std::_Sp_counted_ptr_inplace<Box_infe, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da805cb0 in std::_Sp_counted_ptr_inplace<Box_infe, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da805e20 in Box_infe::Box_infe() crtstuff.c
+  NEW_FUNC: 0x5960da806840 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_iprp, std::allocator<void>>(Box_iprp*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da806c60 in std::_Sp_counted_ptr_inplace<Box_iprp, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da806cd0 in std::_Sp_counted_ptr_inplace<Box_iprp, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da807240 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_ipco, std::allocator<void>>(Box_ipco*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da807660 in std::_Sp_counted_ptr_inplace<Box_ipco, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da8076d0 in std::_Sp_counted_ptr_inplace<Box_ipco, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da807c40 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_ipma, std::allocator<void>>(Box_ipma*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x5960da8080d0 in std::_Sp_counted_ptr_inplace<Box_ipma, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x5960da808140 in std::_Sp_counted_ptr_inplace<Box_ipma, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x5960da847e00 in Error::Error() crtstuff.c
+  NEW_FUNC: 0x5960da847ed0 in Error::Error(heif_error_code, heif_suberror_code, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da849348 in Error::get_error_string(heif_suberror_code) crtstuff.c
+  NEW_FUNC: 0x5960da849a10 in Error::error_struct(ErrorBuffer*) const crtstuff.c
+  NEW_FUNC: 0x5960da84a870 in heif_encoder::heif_encoder(heif_encoder_plugin const*) crtstuff.c
+  NEW_FUNC: 0x5960da84a8c0 in heif_encoder::~heif_encoder() crtstuff.c
+  NEW_FUNC: 0x5960da84abc0 in heif_encoder::alloc() crtstuff.c
+  NEW_FUNC: 0x5960da84e6b0 in ImageItem::clear() crtstuff.c
+  NEW_FUNC: 0x5960da84f730 in HeifContext::get_unif() const crtstuff.c
+  NEW_FUNC: 0x5960da852890 in HeifContext::get_primary_image(bool) crtstuff.c
+  NEW_FUNC: 0x5960da852e20 in HeifContext::get_primary_image(bool) const crtstuff.c
+  NEW_FUNC: 0x5960da854a90 in HeifContext::write(StreamWriter&) crtstuff.c
+  NEW_FUNC: 0x5960da87a500 in ImageItem::set_properties(std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>) crtstuff.c
+  NEW_FUNC: 0x5960da886730 in HeifContext::encode_image(std::shared_ptr<HeifPixelImage> const&, heif_encoder*, heif_encoding_options const&, heif_image_input_class) crtstuff.c
+  NEW_FUNC: 0x5960da88a650 in HeifContext::set_primary_image(std::shared_ptr<ImageItem> const&) crtstuff.c
+  NEW_FUNC: 0x5960da8a4ce8 in decltype(auto) std::__do_visit<std::__detail::__variant::__variant_idx_cookie, std::__detail::__variant::_Move_assign_base<false, std::shared_ptr<HeifPixelImage>, Error>::operator=(std::__detail::__variant::_Move_assign_base<false, std::shared_ptr<HeifPixelImage>, Error>&&)::'lambda'(auto&&, auto), std::variant<std::shared_ptr<HeifPixelImage>, Error>&>(auto&&, std::variant<std::shared_ptr<HeifPixelImage>, Error>&) crtstuff.c
+  NEW_FUNC: 0x5960da8c0b70 in HeifFile::init_for_meta_item() crtstuff.c
+  NEW_FUNC: 0x5960da8c3b80 in HeifFile::init_for_image() crtstuff.c
+  NEW_FUNC: 0x5960da8c4ba0 in HeifFile::init_for_item_properties() crtstuff.c
+  NEW_FUNC: 0x5960da8c8ac0 in HeifFile::derive_box_versions() crtstuff.c
+  NEW_FUNC: 0x5960da8c8c60 in HeifFile::write(StreamWriter&) crtstuff.c
+  NEW_FUNC: 0x5960da8d53e0 in std::shared_ptr<Box_hdlr> Box::get_child_box<Box_hdlr>() const crtstuff.c
+  NEW_FUNC: 0x5960da8d5940 in std::shared_ptr<Box_iinf> Box::get_child_box<Box_iinf>() const crtstuff.c
+  NEW_FUNC: 0x5960da8d6c10 in std::shared_ptr<Box_pitm> Box::get_child_box<Box_pitm>() const crtstuff.c
+  NEW_FUNC: 0x5960da8d7170 in std::shared_ptr<Box_iprp> Box::get_child_box<Box_iprp>() const crtstuff.c
+  NEW_FUNC: 0x5960da8d85e0 in std::shared_ptr<Box_iloc> Box::get_child_box<Box_iloc>() const crtstuff.c
+  NEW_FUNC: 0x5960da8dad20 in HeifFile::get_properties(unsigned int, std::vector<std::shared_ptr<Box>, std::allocator<std::shared_ptr<Box>>>&) const crtstuff.c
+  NEW_FUNC: 0x5960da8e06d0 in HeifFile::add_new_infe_box(unsigned int) crtstuff.c
+  NEW_FUNC: 0x5960da8e1780 in std::map<unsigned int, std::shared_ptr<Box_infe>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>>::operator[](unsigned int const&) crtstuff.c
+  NEW_FUNC: 0x5960da8e3d10 in HeifFile::add_orientation_properties(unsigned int, heif_orientation) crtstuff.c
+  NEW_FUNC: 0x5960da8eb360 in HeifFile::append_iloc_data(unsigned int, std::vector<unsigned char, std::allocator<unsigned char>> const&, unsigned char) crtstuff.c
+  NEW_FUNC: 0x5960da8eb800 in HeifFile::set_primary_item_id(unsigned int) crtstuff.c
+  NEW_FUNC: 0x5960da8f3530 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<Box_infe>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>>::_M_destroy_node(std::_Rb_tree_node<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>*) crtstuff.c
+  NEW_FUNC: 0x5960da8f77e8 in std::shared_ptr<Box_hdlr> std::dynamic_pointer_cast<Box_hdlr, Box>(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da8f7ad8 in std::shared_ptr<Box_iinf> std::dynamic_pointer_cast<Box_iinf, Box>(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da8f8c90 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<Box_infe>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>>::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>, unsigned int const&) crtstuff.c
+  NEW_FUNC: 0x5960da8f9260 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<Box_infe>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>>::_M_get_insert_unique_pos(unsigned int const&) crtstuff.c
+  NEW_FUNC: 0x5960da8f95b0 in std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<Box_infe>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>>::_M_insert_node(std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>*) crtstuff.c
+  NEW_FUNC: 0x5960da8f9828 in std::shared_ptr<Box_pitm> std::dynamic_pointer_cast<Box_pitm, Box>(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da8f9b18 in std::shared_ptr<Box_iprp> std::dynamic_pointer_cast<Box_iprp, Box>(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da8fada8 in std::shared_ptr<Box_iloc> std::dynamic_pointer_cast<Box_iloc, Box>(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da8fc500 in std::_Rb_tree_iterator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>> std::_Rb_tree<unsigned int, std::pair<unsigned int const, std::shared_ptr<Box_infe>>, std::_Select1st<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>, std::less<unsigned int>, std::allocator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>>::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<unsigned int const&>, std::tuple<>>(std::_Rb_tree_const_iterator<std::pair<unsigned int const, std::shared_ptr<Box_infe>>>, std::piecewise_construct_t const&, std::tuple<unsigned int const&>&&, std::tuple<>&&) crtstuff.c
+  NEW_FUNC: 0x5960da9057d0 in HeifPixelImage::~HeifPixelImage() crtstuff.c
+  NEW_FUNC: 0x5960da905d80 in std::vector<HeifPixelImage::ComponentStorage, std::allocator<HeifPixelImage::ComponentStorage>>::~vector() crtstuff.c
+  NEW_FUNC: 0x5960da906090 in HeifPixelImage::find_storage_for_channel(heif_channel) crtstuff.c
+  NEW_FUNC: 0x5960da906330 in HeifPixelImage::find_storage_for_channel(heif_channel) const crtstuff.c
+  NEW_FUNC: 0x5960da9065d8 in num_interleaved_components_per_plane(heif_chroma) crtstuff.c
+  NEW_FUNC: 0x5960da9066e8 in is_integer_multiple_of_chroma_size(unsigned int, unsigned int, heif_chroma) crtstuff.c
+  NEW_FUNC: 0x5960da9067f8 in get_valid_chroma_values_for_colorspace(heif_colorspace) crtstuff.c
+  NEW_FUNC: 0x5960da9070d0 in HeifPixelImage::create(unsigned int, unsigned int, heif_colorspace, heif_chroma) crtstuff.c
+  NEW_FUNC: 0x5960da9072d0 in HeifPixelImage::register_component_descriptions(HeifPixelImage::ComponentStorage&, std::vector<unsigned short, std::allocator<unsigned short>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da908690 in HeifPixelImage::add_channel(heif_channel, unsigned int, unsigned int, int, heif_security_limits const*, heif_component_datatype) crtstuff.c
+  NEW_FUNC: 0x5960da909070 in HeifPixelImage::ComponentStorage::alloc(unsigned int, unsigned int, heif_component_datatype, int, int, heif_security_limits const*, MemoryHandle&) crtstuff.c
+  NEW_FUNC: 0x5960da90a4e8 in map_channel_to_component_type(heif_channel, heif_chroma) pixelimage.cc
+  NEW_FUNC: 0x5960da90f620 in HeifPixelImage::has_channel(heif_channel) const crtstuff.c
+  NEW_FUNC: 0x5960da90f690 in HeifPixelImage::has_alpha() const crtstuff.c
+  NEW_FUNC: 0x5960da912fb0 in HeifPixelImage::get_bits_per_pixel(heif_channel) const crtstuff.c
+  NEW_FUNC: 0x5960da935370 in HeifPixelImage::get_component_channel(unsigned int) const crtstuff.c
+  NEW_FUNC: 0x5960da935600 in HeifPixelImage::get_component_width(unsigned int) const crtstuff.c
+  NEW_FUNC: 0x5960da935860 in HeifPixelImage::get_component_height(unsigned int) const crtstuff.c
+  NEW_FUNC: 0x5960da935ac0 in HeifPixelImage::get_component_bits_per_pixel(unsigned int) const crtstuff.c
+  NEW_FUNC: 0x5960da935fa0 in HeifPixelImage::get_component_datatype(unsigned int) const crtstuff.c
+  NEW_FUNC: 0x5960da936230 in HeifPixelImage::get_component_type(unsigned int) const crtstuff.c
+  NEW_FUNC: 0x5960da93ae90 in HeifPixelImage::get_used_component_ids() const crtstuff.c
+  NEW_FUNC: 0x5960da93b230 in HeifPixelImage::get_used_planar_component_ids() const crtstuff.c
+  NEW_FUNC: 0x5960da93b630 in unsigned char* HeifPixelImage::get_component_memory<unsigned char>(unsigned int, unsigned long*) crtstuff.c
+  NEW_FUNC: 0x5960da93b9c0 in HeifPixelImage::get_component(unsigned int, unsigned long*) const crtstuff.c
+  NEW_FUNC: 0x5960da93c050 in HeifPixelImage::ComponentStorage& std::vector<HeifPixelImage::ComponentStorage, std::allocator<HeifPixelImage::ComponentStorage>>::emplace_back<HeifPixelImage::ComponentStorage>(HeifPixelImage::ComponentStorage&&) crtstuff.c
+  NEW_FUNC: 0x5960da93c340 in void std::vector<HeifPixelImage::ComponentStorage, std::allocator<HeifPixelImage::ComponentStorage>>::_M_realloc_append<HeifPixelImage::ComponentStorage>(HeifPixelImage::ComponentStorage&&) crtstuff.c
+  NEW_FUNC: 0x5960da93c988 in std::vector<HeifPixelImage::ComponentStorage, std::allocator<HeifPixelImage::ComponentStorage>>::_S_relocate(HeifPixelImage::ComponentStorage*, HeifPixelImage::ComponentStorage*, HeifPixelImage::ComponentStorage*, std::allocator<HeifPixelImage::ComponentStorage>&) crtstuff.c
+  NEW_FUNC: 0x5960da93edb8 in __gnu_cxx::__normal_iterator<unsigned int*, std::vector<unsigned int, std::allocator<unsigned int>>> std::__find_if<__gnu_cxx::__normal_iterator<unsigned int*, std::vector<unsigned int, std::allocator<unsigned int>>>, __gnu_cxx::__ops::_Iter_equals_val<unsigned int const>>(__gnu_cxx::__normal_iterator<unsigned int*, std::vector<unsigned int, std::allocator<unsigned int>>>, __gnu_cxx::__normal_iterator<unsigned int*, std::vector<unsigned int, std::allocator<unsigned int>>>, __gnu_cxx::__ops::_Iter_equals_val<unsigned int const>, std::random_access_iterator_tag) crtstuff.c
+  NEW_FUNC: 0x5960da947360 in ImageDescription::~ImageDescription() crtstuff.c
+  NEW_FUNC: 0x5960da947b80 in std::vector<SensorNonUniformityCorrection, std::allocator<SensorNonUniformityCorrection>>::~vector() crtstuff.c
+  NEW_FUNC: 0x5960da948350 in ImageDescription::has_nclx_color_profile() const crtstuff.c
+  NEW_FUNC: 0x5960da94b2b0 in ImageDescription::generate_property_boxes(bool) const crtstuff.c
+  NEW_FUNC: 0x5960da955938 in __gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>> std::__find_if<__gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>, __gnu_cxx::__ops::_Iter_pred<ImageDescription::has_component_content_ids() const::'lambda'(ComponentDescription const&)>>(__gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>, __gnu_cxx::__normal_iterator<ComponentDescription const*, std::vector<ComponentDescription, std::allocator<ComponentDescription>>>, __gnu_cxx::__ops::_Iter_pred<ImageDescription::has_component_content_ids() const::'lambda'(ComponentDescription const&)>, std::random_access_iterator_tag) crtstuff.c
+  NEW_FUNC: 0x5960da959d80 in heif_encoder_descriptor const*& std::vector<heif_encoder_descriptor const*, std::allocator<heif_encoder_descriptor const*>>::emplace_back<heif_encoder_descriptor const*>(heif_encoder_descriptor const*&&) crtstuff.c
+  NEW_FUNC: 0x5960da959f70 in void std::vector<heif_encoder_descriptor const*, std::allocator<heif_encoder_descriptor const*>>::_M_realloc_append<heif_encoder_descriptor const*>(heif_encoder_descriptor const*&&) crtstuff.c
+  NEW_FUNC: 0x5960da95ead0 in nclx_profile::set_undefined() crtstuff.c
+  NEW_FUNC: 0x5960da95f230 in nclx_profile::replace_undefined_values_with_sRGB_defaults() crtstuff.c
+  NEW_FUNC: 0x5960da966410 in MemoryHandle::alloc(unsigned long, heif_security_limits const*, char const*) crtstuff.c
+  NEW_FUNC: 0x5960da9678b0 in MemoryHandle::free() crtstuff.c
+  NEW_FUNC: 0x5960da9838a8 in get_primary_and_alternative_images(HeifContext const*) crtstuff.c
+  NEW_FUNC: 0x5960da984140 in std::vector<std::shared_ptr<ImageItem const>, std::allocator<std::shared_ptr<ImageItem const>>>::vector(std::initializer_list<std::shared_ptr<ImageItem const>>, std::allocator<std::shared_ptr<ImageItem const>> const&) crtstuff.c
+  NEW_FUNC: 0x5960da9843a8 in compute_compatible_brands(HeifContext const*, unsigned int*) crtstuff.c
+  NEW_FUNC: 0x5960da987f88 in std::shared_ptr<ImageItem const>* std::__do_uninit_copy<std::shared_ptr<ImageItem const> const*, std::shared_ptr<ImageItem const>*>(std::shared_ptr<ImageItem const> const*, std::shared_ptr<ImageItem const> const*, std::shared_ptr<ImageItem const>*) crtstuff.c
+  NEW_FUNC: 0x5960da988340 in std::shared_ptr<Box_infe> Box::get_child_box<Box_infe>() const crtstuff.c
+  NEW_FUNC: 0x5960da9888a8 in std::shared_ptr<Box_infe> std::dynamic_pointer_cast<Box_infe, Box>(std::shared_ptr<Box> const&) crtstuff.c
+  NEW_FUNC: 0x5960da989100 in IDCreator::get_new_id(IDCreator::Namespace) crtstuff.c
+  NEW_FUNC: 0x5960da9c1478 in heif_tai_timestamp_packet_release (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x984478)
+  NEW_FUNC: 0x5960da9c5568 in heif_unci_image_parameters_alloc (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x988568)
+  NEW_FUNC: 0x5960da9c58f8 in heif_unci_image_parameters_release (/mnt/j/Khoa_folder/fall_26/cpts_428/libheif-fuzz-d2/build-fixed/fuzzing/encoder_fuzzer+0x9888f8)
+  NEW_FUNC: 0x5960da9e9da0 in Encoder::convert_colorspace_for_encoding(std::shared_ptr<HeifPixelImage> const&, heif_encoder*, heif_color_profile_nclx const*, heif_color_conversion_options const*, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x5960daa73510 in ImageItem_mask::encode(std::shared_ptr<HeifPixelImage> const&, heif_encoder*, heif_encoding_options const&, heif_image_input_class) crtstuff.c
+  NEW_FUNC: 0x5960dab147c8 in mask_new_encoder(void**) crtstuff.c
+  NEW_FUNC: 0x5960dab14a48 in mask_free_encoder(void*) crtstuff.c
+  NEW_FUNC: 0x5960dab14a98 in mask_set_parameter_quality(void*, int) crtstuff.c
+  NEW_FUNC: 0x5960dab14bd8 in mask_set_parameter_lossless(void*, int) crtstuff.c
+  NEW_FUNC: 0x5960dab153a8 in uncompressed_new_encoder(void**) crtstuff.c
+  NEW_FUNC: 0x5960dab15698 in uncompressed_free_encoder(void*) crtstuff.c
+  NEW_FUNC: 0x5960dab15728 in uncompressed_set_parameter_quality(void*, int) crtstuff.c
+  NEW_FUNC: 0x5960dab15868 in uncompressed_set_parameter_lossless(void*, int) crtstuff.c
+  NEW_FUNC: 0x5960dab15d38 in uncompressed_query_input_colorspace2(void*, heif_colorspace*, heif_chroma*) crtstuff.c
+#28057: cov: 2014 ft: 2127 corp: 20 exec/s: 5707 oom/timeout/crash: 0/0/0 time: 3s job: 2 dft_time: 0
+#58255: cov: 2014 ft: 2127 corp: 20 exec/s: 7549 oom/timeout/crash: 0/0/0 time: 8s job: 3 dft_time: 0
+#87952: cov: 2014 ft: 2128 corp: 21 exec/s: 5939 oom/timeout/crash: 0/0/0 time: 9s job: 4 dft_time: 0
+#135135: cov: 2014 ft: 2128 corp: 21 exec/s: 7863 oom/timeout/crash: 0/0/0 time: 14s job: 5 dft_time: 0
+#184994: cov: 2014 ft: 2128 corp: 21 exec/s: 7122 oom/timeout/crash: 0/0/0 time: 16s job: 6 dft_time: 0
+#258403: cov: 2014 ft: 2128 corp: 21 exec/s: 9176 oom/timeout/crash: 0/0/0 time: 22s job: 7 dft_time: 0
+#314030: cov: 2014 ft: 2128 corp: 21 exec/s: 6180 oom/timeout/crash: 0/0/0 time: 25s job: 8 dft_time: 0
+#384775: cov: 2014 ft: 2128 corp: 21 exec/s: 7074 oom/timeout/crash: 0/0/0 time: 33s job: 9 dft_time: 0
+INFO: fuzzed for 33 seconds, wrapping up soon
+INFO: exiting: 0 time: 33s

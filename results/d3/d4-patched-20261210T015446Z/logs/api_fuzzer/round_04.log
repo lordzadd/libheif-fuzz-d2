@@ -1,0 +1,43 @@
+
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3610935116
+INFO: Loaded 1 modules   (95480 inline 8-bit counters): 95480 [0x57c825cea7e8, 0x57c825d01ce0), 
+INFO: Loaded 1 PC tables (95480 PCs): 95480 [0x57c825d01ce0,0x57c825e76c60), 
+INFO: -fork=2: fuzzing in separate process(s)
+INFO: -fork=2: 610 seed inputs, starting to fuzz in /tmp/libFuzzerTemp.FuzzWithFork2680489.dir
+#3011: cov: 7105 ft: 17765 corp: 610 exec/s: 1505 oom/timeout/crash: 0/0/0 time: 4s job: 1 dft_time: 0
+#7026: cov: 7108 ft: 17803 corp: 616 exec/s: 1338 oom/timeout/crash: 0/0/0 time: 5s job: 2 dft_time: 0
+#11387: cov: 7108 ft: 17803 corp: 616 exec/s: 1090 oom/timeout/crash: 0/0/0 time: 8s job: 3 dft_time: 0
+#18629: cov: 7108 ft: 17860 corp: 626 exec/s: 1448 oom/timeout/crash: 0/0/0 time: 10s job: 4 dft_time: 0
+#29219: cov: 7113 ft: 17903 corp: 630 exec/s: 1765 oom/timeout/crash: 0/0/0 time: 15s job: 5 dft_time: 0
+#35968: cov: 7123 ft: 17945 corp: 646 exec/s: 964 oom/timeout/crash: 0/0/0 time: 18s job: 6 dft_time: 0
+  NEW_FUNC: 0x57c82571d8f0 in Box_splz::~Box_splz() crtstuff.c
+  NEW_FUNC: 0x57c825793f50 in std::__shared_ptr<Box_splz, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x57c8257a4a30 in std::_Sp_counted_ptr_inplace<Box_splz, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x57c8257a4aa0 in std::_Sp_counted_ptr_inplace<Box_splz, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x57c82585f750 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_splz, std::allocator<void>>(Box_splz*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x57c82585fbb0 in std::enable_if<__sp_compatible_with<Box_splz*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_splz>(std::__shared_ptr<Box_splz, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+#48795: cov: 7137 ft: 17971 corp: 653 exec/s: 1603 oom/timeout/crash: 0/0/0 time: 23s job: 7 dft_time: 0
+#64512: cov: 7168 ft: 18105 corp: 673 exec/s: 1746 oom/timeout/crash: 0/0/0 time: 29s job: 8 dft_time: 0
+  NEW_FUNC: 0x57c82565c8f0 in Box_uri::parse(BitstreamRange&, heif_security_limits const*) crtstuff.c
+  NEW_FUNC: 0x57c825675450 in Box_uri::~Box_uri() crtstuff.c
+  NEW_FUNC: 0x57c8256f8510 in std::__shared_ptr<Box_uri, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x57c8256fa3e0 in std::_Sp_counted_ptr_inplace<Box_uri, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x57c8256fa450 in std::_Sp_counted_ptr_inplace<Box_uri, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x57c825875d40 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_uri, std::allocator<void>>(Box_uri*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x57c825876210 in std::enable_if<__sp_compatible_with<Box_uri*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_uri>(std::__shared_ptr<Box_uri, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x57c825986c20 in color_profile_nclx::parse_nclc(BitstreamRange&) crtstuff.c
+#79170: cov: 7231 ft: 18331 corp: 699 exec/s: 1465 oom/timeout/crash: 0/0/0 time: 34s job: 9 dft_time: 0
+  NEW_FUNC: 0x57c82548d4a0 in std::_Sp_counted_ptr_inplace<Box_itai, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x57c82548d510 in std::_Sp_counted_ptr_inplace<Box_itai, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x57c82548d680 in Box_itai::Box_itai() crtstuff.c
+  NEW_FUNC: 0x57c8257cfa80 in std::__shared_ptr<Box_rref, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() crtstuff.c
+  NEW_FUNC: 0x57c8257d6928 in std::shared_ptr<Box_itai> std::make_shared<Box_itai>() crtstuff.c
+  NEW_FUNC: 0x57c825836320 in Box_rref::~Box_rref() crtstuff.c
+  NEW_FUNC: 0x57c82584b220 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Box_rref, std::allocator<void>>(Box_rref*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) crtstuff.c
+  NEW_FUNC: 0x57c82584b6b0 in std::_Sp_counted_ptr_inplace<Box_rref, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_dispose() crtstuff.c
+  NEW_FUNC: 0x57c82584b720 in std::_Sp_counted_ptr_inplace<Box_rref, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>::_M_destroy() crtstuff.c
+  NEW_FUNC: 0x57c82584b890 in std::enable_if<__sp_compatible_with<Box_rref*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_rref>(std::__shared_ptr<Box_rref, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+  NEW_FUNC: 0x57c825866280 in std::enable_if<__sp_compatible_with<Box_itai*, Box*>::value, std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>&>::type std::__shared_ptr<Box, (__gnu_cxx::_Lock_policy)2>::operator=<Box_itai>(std::__shared_ptr<Box_itai, (__gnu_cxx::_Lock_policy)2>&&) crtstuff.c
+INFO: fuzzed for 35 seconds, wrapping up soon
+INFO: exiting: 0 time: 35s
