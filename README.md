@@ -79,6 +79,10 @@ bash scripts/demo.sh
 Runs the D3 attack (R1) before and after M2, the attack on M2, C1 before and
 after M1, the attack on M1, and prints the result tables.
 
+The demo video `docs/D4-demo.mp4` (1 min 52 s, no audio) is a live run of
+`scripts/record_demo.sh` (the same commands, one screen per step, plus M2b),
+captured with `script -t` and rendered by `harness/d3/tools/render_demo_video.js`.
+
 ## 4. Reproduce each number
 
 Every table in the report is printed by
